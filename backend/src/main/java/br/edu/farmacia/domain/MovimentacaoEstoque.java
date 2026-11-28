@@ -2,22 +2,43 @@ package br.edu.farmacia.domain;
 
 import br.edu.farmacia.domain.exception.DadoInvalidoException;
 import br.edu.farmacia.domain.exception.RegraNegocioException;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import org.hibernate.annotations.CreationTimestamp;
 
+@Entity
+@Table(name = "movimentacao")
 public class MovimentacaoEstoque {
 
   private static final String CAMPO_LOTE = "lote";
 
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
-  private Lote lote;
+
+  @ManyToOne private Lote lote;
+
+  @Enumerated(EnumType.STRING)
   private TipoMovimentacao tipo;
+
   private int quantidade;
   private String setorDestino;
-  private MovimentacaoEstoque movimentacaoOrigem;
+
+  @ManyToOne private MovimentacaoEstoque movimentacaoOrigem;
+
   private String motivo;
-  private Usuario registradoPor;
-  private LocalDateTime registradoEm;
+
+  @ManyToOne private Usuario registradoPor;
+
+  @CreationTimestamp private LocalDateTime registradoEm;
 
   protected MovimentacaoEstoque() {}
 
