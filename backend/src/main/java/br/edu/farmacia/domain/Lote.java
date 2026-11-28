@@ -4,19 +4,31 @@ import br.edu.farmacia.domain.exception.DadoInvalidoException;
 import br.edu.farmacia.domain.exception.LoteVencidoException;
 import br.edu.farmacia.domain.exception.RegraNegocioException;
 import br.edu.farmacia.domain.exception.SaldoInsuficienteException;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+@Entity
 public class Lote {
 
-  private final Long id;
-  private final Produto produto;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @ManyToOne private Produto produto;
+
   private String numeroLote;
   private String fabricante;
   private LocalDate dataValidade;
   private int quantidadeAtual;
-  private final LocalDateTime dataEntrada;
+  private LocalDateTime dataEntrada;
   private boolean ativo;
+
+  protected Lote() {}
 
   public Lote(
       Long id,

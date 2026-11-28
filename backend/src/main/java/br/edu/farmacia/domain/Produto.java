@@ -1,21 +1,40 @@
 package br.edu.farmacia.domain;
 
 import br.edu.farmacia.domain.exception.DadoInvalidoException;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import java.time.LocalDateTime;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
+@Entity
 public class Produto {
 
-  private final Long id;
-  private final String codigoInterno;
-  private final String nome;
-  private final Categoria categoria;
-  private final String formaApresentacao;
-  private final String concentracao;
-  private final String unidadeMedida;
-  private final int estoqueMinimo;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  private String codigoInterno;
+  private String nome;
+
+  @Enumerated(EnumType.STRING)
+  private Categoria categoria;
+
+  private String formaApresentacao;
+  private String concentracao;
+  private String unidadeMedida;
+  private int estoqueMinimo;
   private boolean ativo;
-  private final LocalDateTime criadoEm;
-  private final LocalDateTime atualizadoEm;
+
+  @CreationTimestamp private LocalDateTime criadoEm;
+
+  @UpdateTimestamp private LocalDateTime atualizadoEm;
+
+  protected Produto() {}
 
   public Produto(
       Long id,

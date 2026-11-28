@@ -1,17 +1,34 @@
 package br.edu.farmacia.domain;
 
 import br.edu.farmacia.domain.exception.DadoInvalidoException;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import java.time.LocalDateTime;
+import org.hibernate.annotations.CreationTimestamp;
 
+@Entity
 public class Usuario {
 
-  private final Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
   private String nomeCompleto;
-  private final String login;
+  private String login;
   private String senhaHash;
+
+  @Enumerated(EnumType.STRING)
   private Perfil perfil;
+
   private boolean ativo;
-  private final LocalDateTime criadoEm;
+
+  @CreationTimestamp private LocalDateTime criadoEm;
+
+  protected Usuario() {}
 
   public Usuario(
       Long id,
