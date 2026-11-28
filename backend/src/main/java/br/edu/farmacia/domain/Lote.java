@@ -1,6 +1,9 @@
 package br.edu.farmacia.domain;
 
 import br.edu.farmacia.domain.exception.DadoInvalidoException;
+import br.edu.farmacia.domain.exception.LoteVencidoException;
+import br.edu.farmacia.domain.exception.RegraNegocioException;
+import br.edu.farmacia.domain.exception.SaldoInsuficienteException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -8,10 +11,10 @@ public class Lote {
 
   private final Long id;
   private final Produto produto;
-  private final String numeroLote;
-  private final String fabricante;
-  private final LocalDate dataValidade;
-  private final int quantidadeAtual;
+  private String numeroLote;
+  private String fabricante;
+  private LocalDate dataValidade;
+  private int quantidadeAtual;
   private final LocalDateTime dataEntrada;
   private boolean ativo;
 
@@ -49,6 +52,50 @@ public class Lote {
         null, produto, numeroLote, fabricante, dataValidade, quantidadeAtual, dataEntrada, true);
   }
 
+  public void alterarDados(String numeroLote, String fabricante, LocalDate dataValidade) {
+    String numeroValidado = exigirTexto(numeroLote, "número do lote");
+    String fabricanteValidado = exigirTexto(fabricante, "fabricante");
+    exigirPreenchido(dataValidade, "data de validade");
+    this.numeroLote = numeroValidado;
+    this.fabricante = fabricanteValidado;
+    this.dataValidade = dataValidade;
+  }
+
+  public boolean estaVencido(LocalDate dataReferencia) {
+    exigirPreenchido(dataReferencia, "data de referência");
+    return dataValidade.isBefore(dataReferencia);
+  }
+
+  public void debitar(int quantidade, LocalDate dataReferencia) {
+    exigirPositivo(quantidade, "quantidade");
+    if (!ativo) {
+      throw new RegraNegocioException("Não é possível retirar itens de um lote inativo.");
+    }
+    if (estaVencido(dataReferencia)) {
+      throw new LoteVencidoException(
+          "Não é possível retirar itens do lote " + numeroLote + " porque ele está vencido.");
+    }
+    if (quantidade > quantidadeAtual) {
+      throw new SaldoInsuficienteException(
+          "Saldo insuficiente no lote "
+              + numeroLote
+              + ": disponível "
+              + quantidadeAtual
+              + ", solicitado "
+              + quantidade
+              + ".");
+    }
+    this.quantidadeAtual -= quantidade;
+  }
+
+  public void creditar(int quantidade) {
+    exigirPositivo(quantidade, "quantidade");
+    if (!ativo) {
+      throw new RegraNegocioException("Não é possível adicionar itens a um lote inativo.");
+    }
+    this.quantidadeAtual += quantidade;
+  }
+
   public void desativar() {
     this.ativo = false;
   }
@@ -73,6 +120,12 @@ public class Lote {
   private static void exigirNaoNegativo(int valor, String campo) {
     if (valor < 0) {
       throw new DadoInvalidoException("O campo " + campo + " não pode ser negativo.");
+    }
+  }
+
+  private static void exigirPositivo(int valor, String campo) {
+    if (valor <= 0) {
+      throw new DadoInvalidoException("O campo " + campo + " deve ser maior que zero.");
     }
   }
 
