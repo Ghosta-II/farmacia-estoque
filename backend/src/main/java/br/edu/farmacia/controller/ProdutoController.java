@@ -35,6 +35,7 @@ public class ProdutoController {
   private static final String PERFIS_CONSULTA =
       "Perfis permitidos: AUXILIAR, FARMACEUTICO e FARMACEUTICO_RT.";
   private static final String DADOS_INVALIDOS = "Dados inválidos";
+  private static final String PARAMETRO_INVALIDO = "Parâmetro em formato inválido";
   private static final String NAO_AUTENTICADO = "Não autenticado";
   private static final String SEM_PERMISSAO = "Perfil sem permissão";
   private static final String PRODUTO_NAO_ENCONTRADO = "Produto não encontrado";
@@ -55,8 +56,8 @@ public class ProdutoController {
         responseCode = "400",
         description = DADOS_INVALIDOS,
         content = @Content(schema = @Schema(implementation = ErroResponse.class))),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "409",
         description = "Já existe produto com o código interno informado",
@@ -72,8 +73,12 @@ public class ProdutoController {
       description = "Lista produtos em ordem alfabética. " + PERFIS_CONSULTA)
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Lista de produtos"),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO)
+    @ApiResponse(
+        responseCode = "400",
+        description = PARAMETRO_INVALIDO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content)
   })
   public List<ProdutoResponse> listar(
       @Parameter(description = "Filtra por status ativo (true) ou inativo (false). Opcional.")
@@ -86,8 +91,12 @@ public class ProdutoController {
   @Operation(summary = "Buscar produto por ID", description = PERFIS_CONSULTA)
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Produto encontrado"),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(
+        responseCode = "400",
+        description = PARAMETRO_INVALIDO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = PRODUTO_NAO_ENCONTRADO,
@@ -105,8 +114,8 @@ public class ProdutoController {
         responseCode = "400",
         description = DADOS_INVALIDOS,
         content = @Content(schema = @Schema(implementation = ErroResponse.class))),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = PRODUTO_NAO_ENCONTRADO,
@@ -130,9 +139,13 @@ public class ProdutoController {
           "Desativa logicamente o produto (não apaga do banco para preservar o histórico). "
               + PERFIS_GERENCIA)
   @ApiResponses({
-    @ApiResponse(responseCode = "204", description = "Produto desativado"),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "204", description = "Produto desativado", content = @Content),
+    @ApiResponse(
+        responseCode = "400",
+        description = PARAMETRO_INVALIDO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = PRODUTO_NAO_ENCONTRADO,
