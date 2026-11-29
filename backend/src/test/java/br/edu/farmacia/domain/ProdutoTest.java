@@ -80,6 +80,38 @@ class ProdutoTest {
   }
 
   @Test
+  void alterarDadosAtualizaCamposEValidaAntesDeMudarEstado() {
+    Produto produto =
+        Produto.novo(
+            "MED-005", "Dipirona", Categoria.MEDICAMENTO, "Comprimido", "500 mg", "Caixa", 10);
+
+    produto.alterarDados(
+        "  MED-005-B  ",
+        "  Dipirona Sódica  ",
+        Categoria.MEDICAMENTO,
+        "  Gotas  ",
+        "   ",
+        "  Frasco  ",
+        25);
+
+    assertEquals("MED-005-B", produto.getCodigoInterno());
+    assertEquals("Dipirona Sódica", produto.getNome());
+    assertEquals("Gotas", produto.getFormaApresentacao());
+    assertNull(produto.getConcentracao());
+    assertEquals("Frasco", produto.getUnidadeMedida());
+    assertEquals(25, produto.getEstoqueMinimo());
+
+    assertThrows(
+        DadoInvalidoException.class,
+        () ->
+            produto.alterarDados(
+                "MED-005-C", "Outro", Categoria.INSUMO, "Unidade", null, "Caixa", -1));
+    assertEquals("MED-005-B", produto.getCodigoInterno());
+    assertEquals("Dipirona Sódica", produto.getNome());
+    assertEquals(25, produto.getEstoqueMinimo());
+  }
+
+  @Test
   void desativarEReativarMudamOAtivo() {
     Produto produto =
         Produto.novo(
