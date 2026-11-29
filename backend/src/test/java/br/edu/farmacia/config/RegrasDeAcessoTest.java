@@ -3,6 +3,7 @@ package br.edu.farmacia.config;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
@@ -46,6 +47,22 @@ class RegrasDeAcessoTest {
   @Test
   void documentacaoDaApiNaoPedeToken() throws Exception {
     mockMvc.perform(get("/v3/api-docs")).andExpect(status().is(not(SEM_LOGIN)));
+  }
+
+  @Test
+  void telaDeLoginAbreSemToken() throws Exception {
+    mockMvc.perform(get("/index.html")).andExpect(status().isOk());
+  }
+
+  @Test
+  void raizLevaParaATelaDeLogin() throws Exception {
+    mockMvc.perform(get("/")).andExpect(status().isOk()).andExpect(forwardedUrl("index.html"));
+  }
+
+  @Test
+  void arquivosDasTelasAbremSemToken() throws Exception {
+    mockMvc.perform(get("/js/app.js")).andExpect(status().isOk());
+    mockMvc.perform(get("/css/bootstrap.min.css")).andExpect(status().isOk());
   }
 
   @Test

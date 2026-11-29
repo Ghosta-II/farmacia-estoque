@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel de alertas - Farmácia hospitalar</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+  </head>
+  <body class="bg-light">
+    <nav id="menu"></nav>
+
+    <main class="container">
+      <h1 class="h3">Painel de alertas</h1>
+      <div id="mensagem" class="d-none" role="alert"></div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <h2 class="card-header h5 text-bg-danger">
+              Lotes vencidos <span id="total-vencidos" class="badge text-bg-light"></span>
+            </h2>
+            <div class="card-body table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Lote</th>
+                    <th>Validade</th>
+                    <th>Quantidade</th>
+                  </tr>
+                </thead>
+                <tbody id="vencidos"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <h2 class="card-header h5 text-bg-warning">
+              Lotes a vencer <span id="total-a-vencer" class="badge text-bg-light"></span>
+            </h2>
+            <div class="card-body table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Produto</th>
+                    <th>Lote</th>
+                    <th>Validade</th>
+                    <th>Quantidade</th>
+                  </tr>
+                </thead>
+                <tbody id="a-vencer"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <h2 class="card-header h5 text-bg-danger">
+              Produtos esgotados <span id="total-esgotados" class="badge text-bg-light"></span>
+            </h2>
+            <div class="card-body table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Produto</th>
+                    <th>Saldo</th>
+                    <th>Estoque mínimo</th>
+                  </tr>
+                </thead>
+                <tbody id="esgotados"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <h2 class="card-header h5 text-bg-warning">
+              Produtos perto de esgotar
+              <span id="total-perto-de-esgotar" class="badge text-bg-light"></span>
+            </h2>
+            <div class="card-body table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Produto</th>
+                    <th>Saldo</th>
+                    <th>Estoque mínimo</th>
+                  </tr>
+                </thead>
+                <tbody id="perto-de-esgotar"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/alertas.js"></script>
+  </body>
+</html>

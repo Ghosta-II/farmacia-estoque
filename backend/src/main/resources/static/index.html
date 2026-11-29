@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar - Farmácia hospitalar</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+  </head>
+  <body class="bg-light">
+    <main class="container">
+      <div class="row justify-content-center">
+        <div class="col-11 col-sm-8 col-md-5 col-lg-4">
+          <h1 class="h3 text-center mt-5">Farmácia hospitalar</h1>
+          <p class="text-center text-secondary">Controle de estoque</p>
+
+          <form id="formulario" class="card card-body shadow-sm">
+            <div class="mb-3">
+              <label for="login" class="form-label">Login</label>
+              <input id="login" class="form-control" autocomplete="username" required autofocus>
+            </div>
+            <div class="mb-3">
+              <label for="senha" class="form-label">Senha</label>
+              <input id="senha" type="password" class="form-control"
+                     autocomplete="current-password" required>
+            </div>
+            <div id="erro" class="alert alert-danger d-none" role="alert"></div>
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

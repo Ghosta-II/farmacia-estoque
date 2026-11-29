@@ -48,6 +48,9 @@ public class SegurancaConfig {
                 .permitAll()
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**")
                 .permitAll()
+                // Telas (pasta static): arquivos abertos; os dados só saem pela API, com token.
+                .requestMatchers("/", "/*.html", "/css/**", "/js/**")
+                .permitAll()
                 // Contas de usuário: Farmacêutico RT e Administrador.
                 .requestMatchers("/api/usuarios/**")
                 .hasAnyAuthority(FARMACEUTICO_RT, ADMINISTRADOR)
