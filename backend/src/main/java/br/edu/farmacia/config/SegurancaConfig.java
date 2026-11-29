@@ -25,7 +25,14 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SegurancaConfig {
 
-  // Quem pode chamar o quê. Tudo fechado por padrão; só o login abre sem token.
+  // Os quatro perfis, do jeito que chegam no token (campo "scope").
+  private static final String AUXILIAR = "SCOPE_AUXILIAR";
+  private static final String FARMACEUTICO = "SCOPE_FARMACEUTICO";
+  private static final String FARMACEUTICO_RT = "SCOPE_FARMACEUTICO_RT";
+  private static final String ADMINISTRADOR = "SCOPE_ADMINISTRADOR";
+
+  // Quem pode chamar o quê. Tudo fechado por padrão.
+  // A ordem importa: vale a primeira regra que combinar com o pedido.
   @Bean
   SecurityFilterChain regrasDeAcesso(HttpSecurity http) throws Exception {
     http.csrf(csrf -> csrf.disable())
@@ -34,10 +41,26 @@ public class SegurancaConfig {
             pedidos
                 .dispatcherTypeMatchers(DispatcherType.ERROR)
                 .permitAll()
+                // Abertos, sem token: login, saúde, métricas e documentação da API.
                 .requestMatchers(HttpMethod.POST, "/api/login")
                 .permitAll()
+                .requestMatchers("/actuator/health", "/actuator/prometheus")
+                .permitAll()
+                .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**")
+                .permitAll()
+                // Contas de usuário: Farmacêutico RT e Administrador.
                 .requestMatchers("/api/usuarios/**")
-                .hasAnyAuthority("SCOPE_FARMACEUTICO_RT", "SCOPE_ADMINISTRADOR")
+                .hasAnyAuthority(FARMACEUTICO_RT, ADMINISTRADOR)
+                // Estorno: só o Farmacêutico RT.
+                .requestMatchers(HttpMethod.POST, "/api/movimentacoes/*/estornos")
+                .hasAuthority(FARMACEUTICO_RT)
+                // Produtos e lotes: consultar, os três perfis do estoque.
+                .requestMatchers(HttpMethod.GET, "/api/produtos/**", "/api/lotes/**")
+                .hasAnyAuthority(AUXILIAR, FARMACEUTICO, FARMACEUTICO_RT)
+                // Produtos e lotes: cadastrar, alterar e desativar, Farmacêutico e RT.
+                .requestMatchers("/api/produtos/**", "/api/lotes/**")
+                .hasAnyAuthority(FARMACEUTICO, FARMACEUTICO_RT)
+                // Todo o resto: qualquer usuário logado.
                 .anyRequest()
                 .authenticated())
         .oauth2ResourceServer(token -> token.jwt(Customizer.withDefaults()));

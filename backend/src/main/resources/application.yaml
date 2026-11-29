@@ -17,3 +17,9 @@ spring:
 farmacia:
   jwt:
     segredo: ${JWT_SEGREDO}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus

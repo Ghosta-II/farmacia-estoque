@@ -12,3 +12,14 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  # Coleta as metricas da aplicacao. Tela em http://localhost:9090
+  prometheus:
+    image: 'prom/prometheus:v3.16.0'
+    volumes:
+      - './prometheus.yml:/etc/prometheus/prometheus.yml:ro'
+    ports:
+      - '127.0.0.1:9090:9090'
+    # Faz o nome host.docker.internal funcionar tambem no Linux.
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
