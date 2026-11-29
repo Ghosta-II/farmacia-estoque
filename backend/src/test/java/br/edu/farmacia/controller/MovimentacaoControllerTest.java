@@ -25,9 +25,11 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(MovimentacaoController.class)
-@WithMockUser
+@WithMockUser(username = MovimentacaoControllerTest.LOGIN_FARMACEUTICO)
 class MovimentacaoControllerTest {
 
+  static final String LOGIN_FARMACEUTICO = "carlos.farmaceutico";
+  private static final String LOGIN_RT = "elena.rt";
   private static final String PRODUTO_DIPIRONA = "Dipirona";
   private static final String SETOR_UTI = "UTI Adulto";
   private static final String USUARIO_CARLOS = "Carlos";
@@ -40,7 +42,7 @@ class MovimentacaoControllerTest {
 
   @Test
   void registrarEntradaRetorna201ComDadosDaMovimentacao() throws Exception {
-    EntradaEstoqueRequest esperado = new EntradaEstoqueRequest(10L, 25, 3L);
+    EntradaEstoqueRequest esperado = new EntradaEstoqueRequest(10L, 25);
     MovimentacaoResponse resposta =
         new MovimentacaoResponse(
             1L,
@@ -56,14 +58,13 @@ class MovimentacaoControllerTest {
             3L,
             USUARIO_CARLOS,
             REGISTRO_FIXO);
-    when(movimentacaoService.registrarEntrada(esperado)).thenReturn(resposta);
+    when(movimentacaoService.registrarEntrada(esperado, LOGIN_FARMACEUTICO)).thenReturn(resposta);
 
     String json =
         """
         {
           "loteId": 10,
-          "quantidade": 25,
-          "usuarioId": 3
+          "quantidade": 25
         }
         """;
 
@@ -80,12 +81,12 @@ class MovimentacaoControllerTest {
         .andExpect(jsonPath("$.loteId").value(10))
         .andExpect(jsonPath("$.registradoPorId").value(3));
 
-    verify(movimentacaoService).registrarEntrada(esperado);
+    verify(movimentacaoService).registrarEntrada(esperado, LOGIN_FARMACEUTICO);
   }
 
   @Test
   void registrarSaidaRetorna201ComListaDeMovimentacoesFefo() throws Exception {
-    SaidaEstoqueRequest esperado = new SaidaEstoqueRequest(5L, 40, SETOR_UTI, 3L);
+    SaidaEstoqueRequest esperado = new SaidaEstoqueRequest(5L, 40, SETOR_UTI);
     MovimentacaoResponse item1 =
         new MovimentacaoResponse(
             2L,
@@ -116,15 +117,15 @@ class MovimentacaoControllerTest {
             3L,
             USUARIO_CARLOS,
             REGISTRO_FIXO);
-    when(movimentacaoService.registrarSaida(esperado)).thenReturn(List.of(item1, item2));
+    when(movimentacaoService.registrarSaida(esperado, LOGIN_FARMACEUTICO))
+        .thenReturn(List.of(item1, item2));
 
     String json =
         """
         {
           "produtoId": 5,
           "quantidade": 40,
-          "setorDestino": "UTI Adulto",
-          "usuarioId": 3
+          "setorDestino": "UTI Adulto"
         }
         """;
 
@@ -141,12 +142,13 @@ class MovimentacaoControllerTest {
         .andExpect(jsonPath("$[1].loteId").value(11))
         .andExpect(jsonPath("$[1].quantidade").value(15));
 
-    verify(movimentacaoService).registrarSaida(esperado);
+    verify(movimentacaoService).registrarSaida(esperado, LOGIN_FARMACEUTICO);
   }
 
   @Test
+  @WithMockUser(username = LOGIN_RT)
   void registrarEstornoRetorna201ComMovimentacaoDeEstorno() throws Exception {
-    EstornoRequest esperado = new EstornoRequest(MOTIVO_DUPLICADO, 4L);
+    EstornoRequest esperado = new EstornoRequest(MOTIVO_DUPLICADO);
     MovimentacaoResponse resposta =
         new MovimentacaoResponse(
             9L,
@@ -160,15 +162,14 @@ class MovimentacaoControllerTest {
             2L,
             MOTIVO_DUPLICADO,
             4L,
-            "Amanda RT",
+            "Elena RT",
             REGISTRO_FIXO);
-    when(movimentacaoService.registrarEstorno(2L, esperado)).thenReturn(resposta);
+    when(movimentacaoService.registrarEstorno(2L, esperado, LOGIN_RT)).thenReturn(resposta);
 
     String json =
         """
         {
-          "motivo": "Lançamento duplicado",
-          "usuarioId": 4
+          "motivo": "Lançamento duplicado"
         }
         """;
 
@@ -184,7 +185,7 @@ class MovimentacaoControllerTest {
         .andExpect(jsonPath("$.movimentacaoOrigemId").value(2))
         .andExpect(jsonPath("$.motivo").value(MOTIVO_DUPLICADO));
 
-    verify(movimentacaoService).registrarEstorno(2L, esperado);
+    verify(movimentacaoService).registrarEstorno(2L, esperado, LOGIN_RT);
   }
 
   @Test
@@ -194,8 +195,7 @@ class MovimentacaoControllerTest {
         {
           "produtoId": 5,
           "quantidade": 0,
-          "setorDestino": "   ",
-          "usuarioId": null
+          "setorDestino": "   "
         }
         """;
 
