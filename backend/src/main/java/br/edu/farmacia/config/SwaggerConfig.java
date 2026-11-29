@@ -11,7 +11,17 @@ import org.springframework.context.annotation.Configuration;
 // e vai no cabeçalho Authorization de todos os pedidos feitos pela página.
 @Configuration
 @OpenAPIDefinition(
-    info = @Info(title = "Farmácia hospitalar: controle de estoque", version = "1.0"),
+    info =
+        @Info(
+            title = "Farmácia hospitalar: controle de estoque",
+            version = "1.0",
+            description =
+                "API REST para controle de estoque de medicamentos e insumos hospitalares com "
+                    + "rastreabilidade por lote, baixa automática FEFO, estorno auditável, "
+                    + "painel de alertas e controle de acesso por perfil (AUXILIAR, FARMACEUTICO, "
+                    + "FARMACEUTICO_RT e ADMINISTRADOR).\n\n"
+                    + "**Como autenticar:** chame `POST /api/login`, copie o `token` retornado "
+                    + "e cole no botão **Authorize**."),
     security = @SecurityRequirement(name = "token"))
 @SecurityScheme(
     name = "token",
