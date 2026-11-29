@@ -11,6 +11,8 @@ const NOME_DO_PERFIL = {
   ADMINISTRADOR: "Administrador",
 };
 
+const NOME_DO_TIPO = { ENTRADA: "Entrada", SAIDA: "Saída", ESTORNO: "Estorno" };
+
 const TODOS_OS_PERFIS = ["AUXILIAR", "FARMACEUTICO", "FARMACEUTICO_RT", "ADMINISTRADOR"];
 const PERFIS_DO_ESTOQUE = ["AUXILIAR", "FARMACEUTICO", "FARMACEUTICO_RT"];
 
@@ -19,6 +21,10 @@ const PERFIS_DO_ESTOQUE = ["AUXILIAR", "FARMACEUTICO", "FARMACEUTICO_RT"];
 const TELAS = [
   { nome: "Início", arquivo: "inicio.html", perfis: TODOS_OS_PERFIS },
   { nome: "Produtos", arquivo: "produtos.html", perfis: PERFIS_DO_ESTOQUE },
+  { nome: "Entrada e saída", arquivo: "movimentacoes.html", perfis: PERFIS_DO_ESTOQUE },
+  { nome: "Alertas", arquivo: "alertas.html", perfis: PERFIS_DO_ESTOQUE },
+  { nome: "Histórico", arquivo: "historico.html", perfis: PERFIS_DO_ESTOQUE },
+  { nome: "Usuários", arquivo: "usuarios.html", perfis: ["FARMACEUTICO_RT", "ADMINISTRADOR"] },
 ];
 
 function guardarToken(token) {
@@ -179,4 +185,42 @@ function hojeNoFormatoDaApi() {
   const mes = String(agora.getMonth() + 1).padStart(2, "0");
   const dia = String(agora.getDate()).padStart(2, "0");
   return agora.getFullYear() + "-" + mes + "-" + dia;
+}
+
+// Enche um <select> com uma opção para cada item da lista (o valor da opção é o id do item).
+// A primeira opção fica sem valor: serve de "escolha um" ou de "todos".
+// textoDoItem é uma função que recebe o item e devolve o texto que aparece na opção.
+function preencherSelect(select, textoDaPrimeira, itens, textoDoItem) {
+  select.replaceChildren();
+  const primeira = criarElemento("option", "", textoDaPrimeira);
+  primeira.value = "";
+  select.appendChild(primeira);
+  for (const item of itens) {
+    const opcao = criarElemento("option", "", textoDoItem(item));
+    opcao.value = item.id;
+    select.appendChild(opcao);
+  }
+}
+
+// Monta a linha de tabela de uma movimentação. É a mesma na tela de entrada e saída e no histórico.
+// Colunas: número, data, tipo, produto, lote, quantidade, detalhe e quem registrou.
+function criarLinhaDeMovimentacao(movimentacao) {
+  const linha = document.createElement("tr");
+  criarCelula(linha, movimentacao.id);
+  criarCelula(linha, formatarDataHora(movimentacao.registradoEm));
+  criarCelula(linha, NOME_DO_TIPO[movimentacao.tipo]);
+  criarCelula(linha, movimentacao.produtoNome);
+  criarCelula(linha, movimentacao.numeroLote);
+  criarCelula(linha, movimentacao.quantidade);
+
+  // O detalhe muda com o tipo: a saída tem setor de destino; o estorno tem origem e motivo.
+  let detalhe = "-";
+  if (movimentacao.tipo === "SAIDA") {
+    detalhe = "Para " + movimentacao.setorDestino;
+  } else if (movimentacao.tipo === "ESTORNO") {
+    detalhe = "Estorno da nº " + movimentacao.movimentacaoOrigemId + ": " + movimentacao.motivo;
+  }
+  criarCelula(linha, detalhe);
+  criarCelula(linha, movimentacao.registradoPorNome);
+  return linha;
 }
