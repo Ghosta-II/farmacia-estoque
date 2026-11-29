@@ -6,6 +6,7 @@ import br.edu.farmacia.dto.MovimentacaoResponse;
 import br.edu.farmacia.dto.SaidaEstoqueRequest;
 import br.edu.farmacia.service.MovimentacaoService;
 import jakarta.validation.Valid;
+import java.security.Principal;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,21 +28,22 @@ public class MovimentacaoController {
 
   @PostMapping("/entradas")
   @ResponseStatus(HttpStatus.CREATED)
-  public MovimentacaoResponse registrarEntrada(@Valid @RequestBody EntradaEstoqueRequest request) {
-    return movimentacaoService.registrarEntrada(request);
+  public MovimentacaoResponse registrarEntrada(
+      @Valid @RequestBody EntradaEstoqueRequest request, Principal principal) {
+    return movimentacaoService.registrarEntrada(request, principal.getName());
   }
 
   @PostMapping("/saidas")
   @ResponseStatus(HttpStatus.CREATED)
   public List<MovimentacaoResponse> registrarSaida(
-      @Valid @RequestBody SaidaEstoqueRequest request) {
-    return movimentacaoService.registrarSaida(request);
+      @Valid @RequestBody SaidaEstoqueRequest request, Principal principal) {
+    return movimentacaoService.registrarSaida(request, principal.getName());
   }
 
   @PostMapping("/{id}/estornos")
   @ResponseStatus(HttpStatus.CREATED)
   public MovimentacaoResponse registrarEstorno(
-      @PathVariable Long id, @Valid @RequestBody EstornoRequest request) {
-    return movimentacaoService.registrarEstorno(id, request);
+      @PathVariable Long id, @Valid @RequestBody EstornoRequest request, Principal principal) {
+    return movimentacaoService.registrarEstorno(id, request, principal.getName());
   }
 }
