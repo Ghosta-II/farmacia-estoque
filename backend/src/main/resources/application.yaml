@@ -13,3 +13,7 @@ spring:
     open-in-view: false
   flyway:
     enabled: true
+
+farmacia:
+  jwt:
+    segredo: ${JWT_SEGREDO}

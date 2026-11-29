@@ -36,6 +36,12 @@ jobs:
           echo "::add-mask::$PW"
           echo "SPRING_DATASOURCE_PASSWORD=$PW" >> "$GITHUB_ENV"
 
+      - name: Gerar chave efêmera do token
+        run: |
+          CHAVE="$(openssl rand -hex 32)"
+          echo "::add-mask::$CHAVE"
+          echo "JWT_SEGREDO=$CHAVE" >> "$GITHUB_ENV"
+
       - name: Subir PostgreSQL
         run: |
           docker run -d --name postgres \
