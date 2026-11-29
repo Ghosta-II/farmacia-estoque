@@ -52,8 +52,8 @@ public class MovimentacaoController {
         responseCode = "400",
         description = DADOS_INVALIDOS,
         content = @Content(schema = @Schema(implementation = ErroResponse.class))),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = "Lote não encontrado",
@@ -83,8 +83,8 @@ public class MovimentacaoController {
         responseCode = "400",
         description = DADOS_INVALIDOS,
         content = @Content(schema = @Schema(implementation = ErroResponse.class))),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = "Produto não encontrado",
@@ -111,10 +111,13 @@ public class MovimentacaoController {
     @ApiResponse(responseCode = "201", description = "Estorno registrado"),
     @ApiResponse(
         responseCode = "400",
-        description = "Motivo inválido ou não informado",
+        description = "Motivo inválido, não informado ou ID em formato inválido",
         content = @Content(schema = @Schema(implementation = ErroResponse.class))),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = "Apenas FARMACEUTICO_RT pode estornar"),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(
+        responseCode = "403",
+        description = "Apenas FARMACEUTICO_RT pode estornar",
+        content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = "Movimentação de origem não encontrada",
@@ -122,7 +125,8 @@ public class MovimentacaoController {
     @ApiResponse(
         responseCode = "409",
         description =
-            "Movimentação já estornada, estorno de estorno, saldo insuficiente ou lote vencido",
+            "Movimentação já estornada, estorno de estorno, lote inativo, saldo insuficiente ou "
+                + "lote vencido",
         content = @Content(schema = @Schema(implementation = ErroResponse.class)))
   })
   public MovimentacaoResponse registrarEstorno(
