@@ -37,6 +37,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class UsuarioController {
 
   private static final String DADOS_INVALIDOS = "Dados inválidos";
+  private static final String PARAMETRO_INVALIDO = "Parâmetro em formato inválido";
   private static final String NAO_AUTENTICADO = "Não autenticado";
   private static final String SEM_PERMISSAO = "Perfil sem permissão";
   private static final String USUARIO_NAO_ENCONTRADO = "Usuário não encontrado";
@@ -59,8 +60,8 @@ public class UsuarioController {
         responseCode = "400",
         description = DADOS_INVALIDOS,
         content = @Content(schema = @Schema(implementation = ErroResponse.class))),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "409",
         description = "Login já cadastrado",
@@ -74,8 +75,8 @@ public class UsuarioController {
   @Operation(summary = "Listar usuários", description = "Lista todas as contas em ordem de nome.")
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Lista de usuários"),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO)
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content)
   })
   public List<UsuarioResponse> listar() {
     return usuarioService.listar();
@@ -85,8 +86,12 @@ public class UsuarioController {
   @Operation(summary = "Buscar usuário por ID")
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Usuário encontrado"),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(
+        responseCode = "400",
+        description = PARAMETRO_INVALIDO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = USUARIO_NAO_ENCONTRADO,
@@ -106,8 +111,8 @@ public class UsuarioController {
         responseCode = "400",
         description = DADOS_INVALIDOS,
         content = @Content(schema = @Schema(implementation = ErroResponse.class))),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = USUARIO_NAO_ENCONTRADO,
@@ -123,13 +128,13 @@ public class UsuarioController {
   @ResponseStatus(HttpStatus.NO_CONTENT)
   @Operation(summary = "Trocar senha do usuário")
   @ApiResponses({
-    @ApiResponse(responseCode = "204", description = "Senha alterada"),
+    @ApiResponse(responseCode = "204", description = "Senha alterada", content = @Content),
     @ApiResponse(
         responseCode = "400",
-        description = "Senha fora do tamanho permitido (8 a 30 caracteres)",
+        description = "Senha fora do tamanho permitido (8 a 30 caracteres) ou requisição inválida",
         content = @Content(schema = @Schema(implementation = ErroResponse.class))),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = USUARIO_NAO_ENCONTRADO,
@@ -147,9 +152,13 @@ public class UsuarioController {
       summary = "Desativar conta",
       description = "Desativa logicamente a conta. Não é permitido desativar a própria conta.")
   @ApiResponses({
-    @ApiResponse(responseCode = "204", description = "Conta desativada"),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "204", description = "Conta desativada", content = @Content),
+    @ApiResponse(
+        responseCode = "400",
+        description = PARAMETRO_INVALIDO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = USUARIO_NAO_ENCONTRADO,
@@ -168,8 +177,12 @@ public class UsuarioController {
   @Operation(summary = "Reativar conta")
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Conta reativada"),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(
+        responseCode = "400",
+        description = PARAMETRO_INVALIDO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = USUARIO_NAO_ENCONTRADO,
