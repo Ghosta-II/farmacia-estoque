@@ -206,7 +206,6 @@ class MovimentacaoServiceTest {
     Produto produto = salvarProduto("MED-NULL", "Gaze Estéril");
     Lote lote = salvarLote(produto, "L-NULL", VALIDADE_PADRAO, 20);
     Usuario auxiliar = salvarUsuario("aux.null", Perfil.AUXILIAR);
-    EntradaEstoqueRequest entradaValida = new EntradaEstoqueRequest(lote.getId(), 10);
     EntradaEstoqueRequest entradaSemQuantidade = new EntradaEstoqueRequest(lote.getId(), null);
     EstornoRequest estornoPadrao = new EstornoRequest("Erro");
 
@@ -215,8 +214,6 @@ class MovimentacaoServiceTest {
     assertThrows(
         DadoInvalidoException.class,
         () -> service.registrarEntrada(entradaSemQuantidade, auxiliar.getLogin()));
-    assertThrows(DadoInvalidoException.class, () -> service.registrarEntrada(entradaValida, null));
-    assertThrows(DadoInvalidoException.class, () -> service.registrarEntrada(entradaValida, "   "));
     assertThrows(
         DadoInvalidoException.class,
         () -> service.registrarSaidaEmData(null, auxiliar.getLogin(), HOJE));

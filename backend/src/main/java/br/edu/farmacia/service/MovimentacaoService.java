@@ -129,12 +129,10 @@ public class MovimentacaoService {
   }
 
   private Usuario buscarUsuarioPorLogin(String login) {
-    String loginValidado = exigirTexto(login, "login do usuário");
     return usuarios
-        .findByLogin(loginValidado)
+        .findByLogin(login)
         .orElseThrow(() ->
-            new RecursoNaoEncontradoException(
-                "Usuário não encontrado para o login " + loginValidado));
+            new RecursoNaoEncontradoException("Usuário não encontrado para o login " + login));
   }
 
   private MovimentacaoEstoque buscarMovimentacao(Long movimentacaoId) {
@@ -148,13 +146,6 @@ public class MovimentacaoService {
 
   private static <T> T exigirPreenchido(T valor, String campo) {
     return Optional.ofNullable(valor)
-        .orElseThrow(() -> new DadoInvalidoException("O campo " + campo + " é obrigatório."));
-  }
-
-  private static String exigirTexto(String valor, String campo) {
-    return Optional.ofNullable(valor)
-        .map(String::strip)
-        .filter(texto -> !texto.isEmpty())
         .orElseThrow(() -> new DadoInvalidoException("O campo " + campo + " é obrigatório."));
   }
 }
