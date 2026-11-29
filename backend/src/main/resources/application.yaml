@@ -26,3 +26,7 @@ management:
     web:
       exposure:
         include: health,prometheus
+
+springdoc:
+  override-with-generic-response: false
+  default-produces-media-type: application/json
