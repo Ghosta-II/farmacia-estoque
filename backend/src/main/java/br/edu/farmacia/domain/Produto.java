@@ -85,6 +85,31 @@ public class Produto {
         null);
   }
 
+  public void alterarDados(
+      String codigoInterno,
+      String nome,
+      Categoria categoria,
+      String formaApresentacao,
+      String concentracao,
+      String unidadeMedida,
+      int estoqueMinimo) {
+    String codigoValidado = exigirTexto(codigoInterno, "código interno");
+    String nomeValidado = exigirTexto(nome, "nome");
+    exigirPreenchido(categoria, "categoria");
+    String formaValidada = exigirTexto(formaApresentacao, "forma de apresentação");
+    String concentracaoValidada = textoOpcional(concentracao);
+    String unidadeValidada = exigirTexto(unidadeMedida, "unidade de medida");
+    exigirNaoNegativo(estoqueMinimo, "estoque mínimo");
+
+    this.codigoInterno = codigoValidado;
+    this.nome = nomeValidado;
+    this.categoria = categoria;
+    this.formaApresentacao = formaValidada;
+    this.concentracao = concentracaoValidada;
+    this.unidadeMedida = unidadeValidada;
+    this.estoqueMinimo = estoqueMinimo;
+  }
+
   public void desativar() {
     this.ativo = false;
   }

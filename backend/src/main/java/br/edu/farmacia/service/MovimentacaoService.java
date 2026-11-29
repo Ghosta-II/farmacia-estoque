@@ -44,6 +44,14 @@ public class MovimentacaoService {
     this.usuarios = usuarios;
   }
 
+  public MovimentacaoResponse registrarEntradaLoteNovo(Lote lote, String loginUsuario) {
+    exigirPreenchido(lote, "lote");
+    Usuario usuario = buscarUsuarioPorLogin(loginUsuario);
+
+    MovimentacaoEstoque entrada = MovimentacaoEstoque.registrarEntradaLoteNovo(lote, usuario);
+    return MovimentacaoResponse.de(movimentacoes.save(entrada));
+  }
+
   public MovimentacaoResponse registrarEntrada(EntradaEstoqueRequest dados, String loginUsuario) {
     exigirPreenchido(dados, "dados da entrada");
     Lote lote = buscarLote(dados.loteId());
