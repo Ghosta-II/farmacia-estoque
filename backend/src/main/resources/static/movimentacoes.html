@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrada e saída - Farmácia hospitalar</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+  </head>
+  <body class="bg-light">
+    <nav id="menu"></nav>
+
+    <main class="container">
+      <h1 class="h3">Entrada e saída</h1>
+      <div id="mensagem" class="d-none" role="alert"></div>
+
+      <div class="row g-4 mb-4">
+        <!-- Chegada de lote novo: só aparece para quem cadastra lote (Farmacêutico e RT). -->
+        <div id="cartao-lote-novo" class="col-lg-6 d-none">
+          <div class="card card-body shadow-sm h-100">
+            <h2 class="h5">Chegada de lote novo</h2>
+            <form id="formulario-lote" class="row g-3">
+              <div class="col-12">
+                <label for="lote-produto" class="form-label">Produto</label>
+                <select id="lote-produto" class="form-select" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="lote-numero" class="form-label">Número do lote</label>
+                <input id="lote-numero" class="form-control" maxlength="60" required>
+              </div>
+              <div class="col-md-6">
+                <label for="lote-fabricante" class="form-label">Fabricante</label>
+                <input id="lote-fabricante" class="form-control" maxlength="150" required>
+              </div>
+              <div class="col-md-6">
+                <label for="lote-validade" class="form-label">Validade</label>
+                <input id="lote-validade" type="date" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label for="lote-quantidade" class="form-label">Quantidade</label>
+                <input id="lote-quantidade" type="number" min="1" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary">Registrar lote</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card card-body shadow-sm h-100">
+            <h2 class="h5">Entrada em lote que já existe</h2>
+            <form id="formulario-entrada" class="row g-3">
+              <div class="col-12">
+                <label for="entrada-produto" class="form-label">Produto</label>
+                <select id="entrada-produto" class="form-select" required></select>
+              </div>
+              <div class="col-12">
+                <label for="entrada-lote" class="form-label">Lote</label>
+                <select id="entrada-lote" class="form-select" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="entrada-quantidade" class="form-label">Quantidade</label>
+                <input id="entrada-quantidade" type="number" min="1" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary">Registrar entrada</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card card-body shadow-sm h-100">
+            <h2 class="h5">Saída para um setor</h2>
+            <p class="text-secondary small">
+              O sistema escolhe os lotes sozinho: sai primeiro o que vence primeiro.
+            </p>
+            <form id="formulario-saida" class="row g-3">
+              <div class="col-12">
+                <label for="saida-produto" class="form-label">Produto</label>
+                <select id="saida-produto" class="form-select" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="saida-quantidade" class="form-label">Quantidade</label>
+                <input id="saida-quantidade" type="number" min="1" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label for="saida-setor" class="form-label">Setor de destino</label>
+                <input id="saida-setor" class="form-control" maxlength="100" required>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary">Registrar saída</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- O botão Estornar só aparece para o Farmacêutico RT. -->
+      <div class="card card-body shadow-sm mb-4">
+        <h2 class="h5">Últimas movimentações</h2>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Nº</th>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Produto</th>
+                <th>Lote</th>
+                <th>Quantidade</th>
+                <th>Detalhe</th>
+                <th>Registrado por</th>
+                <th>Estorno</th>
+              </tr>
+            </thead>
+            <tbody id="movimentacoes"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/movimentacoes.js"></script>
+  </body>
+</html>
