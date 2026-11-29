@@ -91,10 +91,18 @@ class ProdutoServiceTest {
     List<ProdutoResponse> apenasAtivos = service.listar(true);
     List<ProdutoResponse> apenasInativos = service.listar(false);
 
+    // O banco pode ter outros produtos (os de demonstração): o teste olha só os que ele criou.
+    List<Long> criados = List.of(ativo.id(), inativo.id());
+
     assertEquals(
-        List.of(ativo.id(), inativo.id()), todos.stream().map(ProdutoResponse::id).toList());
-    assertEquals(List.of(ativo.id()), apenasAtivos.stream().map(ProdutoResponse::id).toList());
-    assertEquals(List.of(inativo.id()), apenasInativos.stream().map(ProdutoResponse::id).toList());
+        List.of(ativo.id(), inativo.id()),
+        todos.stream().map(ProdutoResponse::id).filter(criados::contains).toList());
+    assertEquals(
+        List.of(ativo.id()),
+        apenasAtivos.stream().map(ProdutoResponse::id).filter(criados::contains).toList());
+    assertEquals(
+        List.of(inativo.id()),
+        apenasInativos.stream().map(ProdutoResponse::id).filter(criados::contains).toList());
   }
 
   @Test

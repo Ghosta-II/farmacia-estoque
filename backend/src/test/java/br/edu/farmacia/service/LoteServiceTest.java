@@ -127,9 +127,11 @@ class LoteServiceTest {
     assertEquals(
         List.of(venceAntes.id(), venceDepois.id()),
         doPrimeiro.stream().map(LoteResponse::id).toList());
+    // O banco pode ter outros lotes (os de demonstração): o teste olha só os que ele criou.
+    List<Long> criados = List.of(venceAntes.id(), venceDepois.id(), outroProduto.id());
     assertEquals(
         List.of(venceAntes.id(), venceDepois.id(), outroProduto.id()),
-        todos.stream().map(LoteResponse::id).toList());
+        todos.stream().map(LoteResponse::id).filter(criados::contains).toList());
     assertThrows(RecursoNaoEncontradoException.class, () -> service.listar(ID_INEXISTENTE));
   }
 
