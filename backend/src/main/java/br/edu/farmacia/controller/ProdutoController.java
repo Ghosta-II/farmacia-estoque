@@ -1,8 +1,16 @@
 package br.edu.farmacia.controller;
 
+import br.edu.farmacia.dto.ErroResponse;
 import br.edu.farmacia.dto.ProdutoRequest;
 import br.edu.farmacia.dto.ProdutoResponse;
 import br.edu.farmacia.service.ProdutoService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -19,7 +27,18 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/produtos")
+@Tag(name = "Produtos", description = "Cadastro e consulta de medicamentos e insumos.")
 public class ProdutoController {
+
+  private static final String PERFIS_GERENCIA =
+      "Perfis permitidos: FARMACEUTICO e FARMACEUTICO_RT.";
+  private static final String PERFIS_CONSULTA =
+      "Perfis permitidos: AUXILIAR, FARMACEUTICO e FARMACEUTICO_RT.";
+  private static final String DADOS_INVALIDOS = "Dados inválidos";
+  private static final String NAO_AUTENTICADO = "Não autenticado";
+  private static final String SEM_PERMISSAO = "Perfil sem permissão";
+  private static final String PRODUTO_NAO_ENCONTRADO = "Produto não encontrado";
+  private static final String ID_PRODUTO = "ID do produto";
 
   private final ProdutoService produtoService;
 
@@ -29,29 +48,97 @@ public class ProdutoController {
 
   @PostMapping
   @ResponseStatus(HttpStatus.CREATED)
+  @Operation(summary = "Cadastrar produto", description = PERFIS_GERENCIA)
+  @ApiResponses({
+    @ApiResponse(responseCode = "201", description = "Produto cadastrado"),
+    @ApiResponse(
+        responseCode = "400",
+        description = DADOS_INVALIDOS,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(
+        responseCode = "409",
+        description = "Já existe produto com o código interno informado",
+        content = @Content(schema = @Schema(implementation = ErroResponse.class)))
+  })
   public ProdutoResponse cadastrar(@Valid @RequestBody ProdutoRequest request) {
     return produtoService.cadastrar(request);
   }
 
   @GetMapping
-  public List<ProdutoResponse> listar(@RequestParam(required = false) Boolean ativo) {
+  @Operation(
+      summary = "Listar produtos",
+      description = "Lista produtos em ordem alfabética. " + PERFIS_CONSULTA)
+  @ApiResponses({
+    @ApiResponse(responseCode = "200", description = "Lista de produtos"),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO)
+  })
+  public List<ProdutoResponse> listar(
+      @Parameter(description = "Filtra por status ativo (true) ou inativo (false). Opcional.")
+          @RequestParam(required = false)
+          Boolean ativo) {
     return produtoService.listar(ativo);
   }
 
   @GetMapping("/{id}")
-  public ProdutoResponse buscarPorId(@PathVariable Long id) {
+  @Operation(summary = "Buscar produto por ID", description = PERFIS_CONSULTA)
+  @ApiResponses({
+    @ApiResponse(responseCode = "200", description = "Produto encontrado"),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(
+        responseCode = "404",
+        description = PRODUTO_NAO_ENCONTRADO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class)))
+  })
+  public ProdutoResponse buscarPorId(@Parameter(description = ID_PRODUTO) @PathVariable Long id) {
     return produtoService.buscarPorId(id);
   }
 
   @PutMapping("/{id}")
+  @Operation(summary = "Alterar produto", description = PERFIS_GERENCIA)
+  @ApiResponses({
+    @ApiResponse(responseCode = "200", description = "Produto atualizado"),
+    @ApiResponse(
+        responseCode = "400",
+        description = DADOS_INVALIDOS,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(
+        responseCode = "404",
+        description = PRODUTO_NAO_ENCONTRADO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(
+        responseCode = "409",
+        description = "Código interno já pertence a outro produto",
+        content = @Content(schema = @Schema(implementation = ErroResponse.class)))
+  })
   public ProdutoResponse alterar(
-      @PathVariable Long id, @Valid @RequestBody ProdutoRequest request) {
+      @Parameter(description = ID_PRODUTO) @PathVariable Long id,
+      @Valid @RequestBody ProdutoRequest request) {
     return produtoService.alterar(id, request);
   }
 
   @DeleteMapping("/{id}")
   @ResponseStatus(HttpStatus.NO_CONTENT)
-  public void desativar(@PathVariable Long id) {
+  @Operation(
+      summary = "Desativar produto",
+      description =
+          "Desativa logicamente o produto (não apaga do banco para preservar o histórico). "
+              + PERFIS_GERENCIA)
+  @ApiResponses({
+    @ApiResponse(responseCode = "204", description = "Produto desativado"),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(
+        responseCode = "404",
+        description = PRODUTO_NAO_ENCONTRADO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class)))
+  })
+  public void desativar(@Parameter(description = ID_PRODUTO) @PathVariable Long id) {
     produtoService.desativar(id);
   }
 }
