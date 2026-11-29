@@ -54,6 +54,9 @@ public class SegurancaConfig {
                 // Estorno: só o Farmacêutico RT.
                 .requestMatchers(HttpMethod.POST, "/api/movimentacoes/*/estornos")
                 .hasAuthority(FARMACEUTICO_RT)
+                // Entrada, saída, histórico e alertas: os três perfis do estoque.
+                .requestMatchers("/api/movimentacoes/**", "/api/alertas")
+                .hasAnyAuthority(AUXILIAR, FARMACEUTICO, FARMACEUTICO_RT)
                 // Produtos e lotes: consultar, os três perfis do estoque.
                 .requestMatchers(HttpMethod.GET, "/api/produtos/**", "/api/lotes/**")
                 .hasAnyAuthority(AUXILIAR, FARMACEUTICO, FARMACEUTICO_RT)
