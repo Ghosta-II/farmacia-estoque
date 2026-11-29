@@ -17,7 +17,7 @@ import org.springframework.test.web.servlet.RequestBuilder;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
 // Prova as regras do SegurancaConfig com os quatro usuários iniciais (migração V2).
-// Em alguns caminhos ainda não existe nada do outro lado: por isso os testes de quem
+// Os pedidos de cadastro e de estorno vão sem corpo: por isso os testes de quem
 // "passa pela regra" só conferem que a resposta não é 403 (proibido).
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -89,6 +89,35 @@ class RegrasDeAcessoTest {
     mockMvc
         .perform(comToken(post("/api/movimentacoes/1/estornos"), FARMACEUTICO_RT))
         .andExpect(status().is(not(PROIBIDO)));
+  }
+
+  @Test
+  void administradorNaoRegistraEntrada() throws Exception {
+    mockMvc
+        .perform(comToken(post("/api/movimentacoes/entradas"), ADMINISTRADOR))
+        .andExpect(status().isForbidden());
+  }
+
+  @Test
+  void administradorNaoConsultaHistorico() throws Exception {
+    mockMvc
+        .perform(comToken(get("/api/movimentacoes"), ADMINISTRADOR))
+        .andExpect(status().isForbidden());
+  }
+
+  @Test
+  void auxiliarConsultaHistorico() throws Exception {
+    mockMvc.perform(comToken(get("/api/movimentacoes"), AUXILIAR)).andExpect(status().isOk());
+  }
+
+  @Test
+  void administradorNaoConsultaAlertas() throws Exception {
+    mockMvc.perform(comToken(get("/api/alertas"), ADMINISTRADOR)).andExpect(status().isForbidden());
+  }
+
+  @Test
+  void auxiliarConsultaAlertas() throws Exception {
+    mockMvc.perform(comToken(get("/api/alertas"), AUXILIAR)).andExpect(status().isOk());
   }
 
   private RequestBuilder comToken(MockHttpServletRequestBuilder pedido, String login)
