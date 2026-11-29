@@ -144,6 +144,8 @@ function mostrarMensagem(tipo, texto) {
   const mensagem = document.getElementById("mensagem");
   mensagem.className = "alert alert-" + tipo;
   mensagem.textContent = texto;
+  // O aviso fica no topo: se a pessoa estiver mais embaixo, a página sobe até ele.
+  mensagem.scrollIntoView({ block: "nearest" });
 }
 
 function esconderMensagem() {
