@@ -12,11 +12,13 @@ const NOME_DO_PERFIL = {
 };
 
 const TODOS_OS_PERFIS = ["AUXILIAR", "FARMACEUTICO", "FARMACEUTICO_RT", "ADMINISTRADOR"];
+const PERFIS_DO_ESTOQUE = ["AUXILIAR", "FARMACEUTICO", "FARMACEUTICO_RT"];
 
 // As telas que aparecem no menu e os perfis que enxergam cada uma.
 // Esconder o link é só conforto: quem barra de verdade é a API, que responde 403.
 const TELAS = [
   { nome: "Início", arquivo: "inicio.html", perfis: TODOS_OS_PERFIS },
+  { nome: "Produtos", arquivo: "produtos.html", perfis: PERFIS_DO_ESTOQUE },
 ];
 
 function guardarToken(token) {
@@ -114,4 +116,67 @@ function criarElemento(tipo, classes, texto) {
   elemento.className = classes;
   elemento.textContent = texto;
   return elemento;
+}
+
+// Cria um botão pequeno que chama a função dada quando é clicado.
+function criarBotao(texto, classes, aoClicar) {
+  const botao = criarElemento("button", "btn btn-sm " + classes, texto);
+  botao.type = "button";
+  botao.addEventListener("click", aoClicar);
+  return botao;
+}
+
+// Acrescenta uma célula de texto no fim de uma linha de tabela e devolve a célula.
+function criarCelula(linha, texto) {
+  const celula = criarElemento("td", "", texto);
+  linha.appendChild(celula);
+  return celula;
+}
+
+// Mostra um aviso dentro de <div id="mensagem">. O tipo é "success" (verde) ou "danger" (vermelho).
+function mostrarMensagem(tipo, texto) {
+  const mensagem = document.getElementById("mensagem");
+  mensagem.className = "alert alert-" + tipo;
+  mensagem.textContent = texto;
+}
+
+function esconderMensagem() {
+  document.getElementById("mensagem").className = "d-none";
+}
+
+// Transforma a resposta de erro da API em uma frase para mostrar na tela.
+// Quando a API manda a mensagem dela (400, 404 e 409), é essa que aparece.
+function textoDoErro(resposta) {
+  if (resposta.dados !== null && resposta.dados.mensagem) {
+    return resposta.dados.mensagem;
+  }
+  if (resposta.status === 401) {
+    return "Seu login venceu. Saia e entre de novo.";
+  }
+  if (resposta.status === 403) {
+    return "Seu perfil não tem permissão para isso.";
+  }
+  if (resposta.status === 0) {
+    return "Não foi possível falar com o servidor.";
+  }
+  return "Algo deu errado (código " + resposta.status + ").";
+}
+
+// A API manda as datas como 2026-11-29 e as datas com hora como 2026-11-29T14:30:00.
+// Estas funções só mudam a ordem para mostrar: 29/11/2026 e 29/11/2026 14:30.
+function formatarData(data) {
+  const partes = data.substring(0, 10).split("-");
+  return partes[2] + "/" + partes[1] + "/" + partes[0];
+}
+
+function formatarDataHora(dataHora) {
+  return formatarData(dataHora) + " " + dataHora.substring(11, 16);
+}
+
+// O dia de hoje no mesmo formato da API (2026-11-29), para comparar com as validades.
+function hojeNoFormatoDaApi() {
+  const agora = new Date();
+  const mes = String(agora.getMonth() + 1).padStart(2, "0");
+  const dia = String(agora.getDate()).padStart(2, "0");
+  return agora.getFullYear() + "-" + mes + "-" + dia;
 }

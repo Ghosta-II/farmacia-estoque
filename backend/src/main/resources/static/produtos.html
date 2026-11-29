@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Produtos - Farmácia hospitalar</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+  </head>
+  <body class="bg-light">
+    <nav id="menu"></nav>
+
+    <main class="container">
+      <h1 class="h3">Produtos</h1>
+      <div id="mensagem" class="d-none" role="alert"></div>
+
+      <!-- Formulário: só aparece para quem pode cadastrar (Farmacêutico e Farmacêutico RT). -->
+      <div id="cartao-formulario" class="card card-body shadow-sm mb-4 d-none">
+        <h2 id="titulo-formulario" class="h5">Novo produto</h2>
+        <form id="formulario" class="row g-3">
+          <div class="col-md-3">
+            <label for="codigoInterno" class="form-label">Código interno</label>
+            <input id="codigoInterno" class="form-control" maxlength="30" required>
+          </div>
+          <div class="col-md-6">
+            <label for="nome" class="form-label">Nome</label>
+            <input id="nome" class="form-control" maxlength="150" required>
+          </div>
+          <div class="col-md-3">
+            <label for="categoria" class="form-label">Categoria</label>
+            <select id="categoria" class="form-select" required>
+              <option value="MEDICAMENTO">Medicamento</option>
+              <option value="INSUMO">Insumo</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label for="formaApresentacao" class="form-label">Forma de apresentação</label>
+            <input id="formaApresentacao" class="form-control" maxlength="60" required>
+          </div>
+          <div class="col-md-3">
+            <label for="concentracao" class="form-label">Concentração (opcional)</label>
+            <input id="concentracao" class="form-control" maxlength="60">
+          </div>
+          <div class="col-md-3">
+            <label for="unidadeMedida" class="form-label">Unidade de medida</label>
+            <input id="unidadeMedida" class="form-control" maxlength="30" required>
+          </div>
+          <div class="col-md-3">
+            <label for="estoqueMinimo" class="form-label">Estoque mínimo</label>
+            <input id="estoqueMinimo" type="number" min="0" class="form-control" required>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <button type="button" id="cancelar" class="btn btn-outline-secondary">Limpar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card card-body shadow-sm mb-4">
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Apresentação</th>
+                <th>Concentração</th>
+                <th>Unidade</th>
+                <th>Estoque mínimo</th>
+                <th>Situação</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="produtos"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Lotes do produto escolhido: aparece ao clicar em "Lotes". -->
+      <div id="cartao-lotes" class="card card-body shadow-sm mb-4 d-none">
+        <h2 id="titulo-lotes" class="h5"></h2>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Número do lote</th>
+                <th>Fabricante</th>
+                <th>Validade</th>
+                <th>Quantidade</th>
+                <th>Entrada</th>
+                <th>Situação</th>
+              </tr>
+            </thead>
+            <tbody id="lotes"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/produtos.js"></script>
+  </body>
+</html>
