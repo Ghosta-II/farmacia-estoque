@@ -37,6 +37,7 @@ public class LoteController {
   private static final String PERFIS_CONSULTA =
       "Perfis permitidos: AUXILIAR, FARMACEUTICO e FARMACEUTICO_RT.";
   private static final String DADOS_INVALIDOS = "Dados inválidos";
+  private static final String PARAMETRO_INVALIDO = "Parâmetro em formato inválido";
   private static final String NAO_AUTENTICADO = "Não autenticado";
   private static final String SEM_PERMISSAO = "Perfil sem permissão";
   private static final String LOTE_NAO_ENCONTRADO = "Lote não encontrado";
@@ -62,8 +63,8 @@ public class LoteController {
         responseCode = "400",
         description = DADOS_INVALIDOS,
         content = @Content(schema = @Schema(implementation = ErroResponse.class))),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = "Produto não encontrado",
@@ -84,8 +85,12 @@ public class LoteController {
           "Lista lotes ordenados pela data de validade (mais próxima primeiro). " + PERFIS_CONSULTA)
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Lista de lotes"),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(
+        responseCode = "400",
+        description = PARAMETRO_INVALIDO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = "Produto informado no filtro não encontrado",
@@ -102,8 +107,12 @@ public class LoteController {
   @Operation(summary = "Buscar lote por ID", description = PERFIS_CONSULTA)
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Lote encontrado"),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(
+        responseCode = "400",
+        description = PARAMETRO_INVALIDO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = LOTE_NAO_ENCONTRADO,
@@ -125,8 +134,8 @@ public class LoteController {
         responseCode = "400",
         description = DADOS_INVALIDOS,
         content = @Content(schema = @Schema(implementation = ErroResponse.class))),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = LOTE_NAO_ENCONTRADO,
@@ -149,9 +158,13 @@ public class LoteController {
       description =
           "Desativa logicamente o lote para impedir novas entradas/saídas. " + PERFIS_GERENCIA)
   @ApiResponses({
-    @ApiResponse(responseCode = "204", description = "Lote desativado"),
-    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO),
-    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO),
+    @ApiResponse(responseCode = "204", description = "Lote desativado", content = @Content),
+    @ApiResponse(
+        responseCode = "400",
+        description = PARAMETRO_INVALIDO,
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(responseCode = "401", description = NAO_AUTENTICADO, content = @Content),
+    @ApiResponse(responseCode = "403", description = SEM_PERMISSAO, content = @Content),
     @ApiResponse(
         responseCode = "404",
         description = LOTE_NAO_ENCONTRADO,
