@@ -17,6 +17,9 @@ spring:
 farmacia:
   jwt:
     segredo: ${JWT_SEGREDO}
+  alertas:
+    # Quantos dias antes do vencimento um lote aparece como "a vencer" no painel.
+    dias-de-aviso: 30
 
 management:
   endpoints:
