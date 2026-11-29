@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Histórico de movimentações - Farmácia hospitalar</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+  </head>
+  <body class="bg-light">
+    <nav id="menu"></nav>
+
+    <main class="container">
+      <h1 class="h3">Histórico de movimentações</h1>
+      <div id="mensagem" class="d-none" role="alert"></div>
+
+      <div class="card card-body shadow-sm mb-4">
+        <form id="formulario" class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label for="filtro-produto" class="form-label">Produto</label>
+            <select id="filtro-produto" class="form-select"></select>
+          </div>
+          <div class="col-md-4">
+            <label for="filtro-lote" class="form-label">Lote</label>
+            <select id="filtro-lote" class="form-select"></select>
+          </div>
+          <div class="col-md-4">
+            <label for="filtro-tipo" class="form-label">Tipo</label>
+            <select id="filtro-tipo" class="form-select">
+              <option value="">Todos os tipos</option>
+              <option value="ENTRADA">Entrada</option>
+              <option value="SAIDA">Saída</option>
+              <option value="ESTORNO">Estorno</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label for="filtro-inicio" class="form-label">De</label>
+            <input id="filtro-inicio" type="date" class="form-control">
+          </div>
+          <div class="col-md-3">
+            <label for="filtro-fim" class="form-label">Até</label>
+            <input id="filtro-fim" type="date" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <button type="button" id="limpar" class="btn btn-outline-secondary">
+              Limpar filtros
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card card-body shadow-sm mb-4">
+        <p id="total" class="text-secondary"></p>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Nº</th>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Produto</th>
+                <th>Lote</th>
+                <th>Quantidade</th>
+                <th>Detalhe</th>
+                <th>Registrado por</th>
+              </tr>
+            </thead>
+            <tbody id="movimentacoes"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/historico.js"></script>
+  </body>
+</html>
