@@ -3,6 +3,7 @@ package br.edu.farmacia.controller;
 import br.edu.farmacia.dto.AlertasResponse;
 import br.edu.farmacia.service.AlertaService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -30,8 +31,8 @@ public class AlertaController {
               + "estoque mínimo. Perfis permitidos: AUXILIAR, FARMACEUTICO e FARMACEUTICO_RT.")
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Painel de alertas"),
-    @ApiResponse(responseCode = "401", description = "Não autenticado"),
-    @ApiResponse(responseCode = "403", description = "Perfil sem permissão")
+    @ApiResponse(responseCode = "401", description = "Não autenticado", content = @Content),
+    @ApiResponse(responseCode = "403", description = "Perfil sem permissão", content = @Content)
   })
   public AlertasResponse consultar() {
     return alertaService.consultar();
