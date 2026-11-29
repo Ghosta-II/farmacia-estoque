@@ -44,10 +44,10 @@ public class MovimentacaoService {
     this.usuarios = usuarios;
   }
 
-  public MovimentacaoResponse registrarEntrada(EntradaEstoqueRequest dados) {
+  public MovimentacaoResponse registrarEntrada(EntradaEstoqueRequest dados, String loginUsuario) {
     exigirPreenchido(dados, "dados da entrada");
     Lote lote = buscarLote(dados.loteId());
-    Usuario usuario = buscarUsuario(dados.usuarioId());
+    Usuario usuario = buscarUsuarioPorLogin(loginUsuario);
     int quantidade = exigirPreenchido(dados.quantidade(), CAMPO_QUANTIDADE);
 
     MovimentacaoEstoque entrada =
@@ -55,29 +55,33 @@ public class MovimentacaoService {
     return MovimentacaoResponse.de(movimentacoes.save(entrada));
   }
 
-  public List<MovimentacaoResponse> registrarSaida(SaidaEstoqueRequest dados) {
-    return executarSaida(dados, LocalDate.now());
+  public List<MovimentacaoResponse> registrarSaida(SaidaEstoqueRequest dados, String loginUsuario) {
+    return executarSaida(dados, loginUsuario, LocalDate.now());
   }
 
   List<MovimentacaoResponse> registrarSaidaEmData(
-      SaidaEstoqueRequest dados, LocalDate dataReferencia) {
-    return executarSaida(dados, dataReferencia);
+      SaidaEstoqueRequest dados, String loginUsuario, LocalDate dataReferencia) {
+    return executarSaida(dados, loginUsuario, dataReferencia);
   }
 
-  public MovimentacaoResponse registrarEstorno(Long movimentacaoOrigemId, EstornoRequest dados) {
-    return executarEstorno(movimentacaoOrigemId, dados, LocalDate.now());
+  public MovimentacaoResponse registrarEstorno(
+      Long movimentacaoOrigemId, EstornoRequest dados, String loginUsuario) {
+    return executarEstorno(movimentacaoOrigemId, dados, loginUsuario, LocalDate.now());
   }
 
   MovimentacaoResponse registrarEstornoEmData(
-      Long movimentacaoOrigemId, EstornoRequest dados, LocalDate dataReferencia) {
-    return executarEstorno(movimentacaoOrigemId, dados, dataReferencia);
+      Long movimentacaoOrigemId,
+      EstornoRequest dados,
+      String loginUsuario,
+      LocalDate dataReferencia) {
+    return executarEstorno(movimentacaoOrigemId, dados, loginUsuario, dataReferencia);
   }
 
   private List<MovimentacaoResponse> executarSaida(
-      SaidaEstoqueRequest dados, LocalDate dataReferencia) {
+      SaidaEstoqueRequest dados, String loginUsuario, LocalDate dataReferencia) {
     exigirPreenchido(dados, "dados da saída");
     garantirProdutoExistente(dados.produtoId());
-    Usuario usuario = buscarUsuario(dados.usuarioId());
+    Usuario usuario = buscarUsuarioPorLogin(loginUsuario);
     int quantidade = exigirPreenchido(dados.quantidade(), CAMPO_QUANTIDADE);
 
     List<Lote> lotesDoProduto = lotes.findByProdutoId(dados.produtoId());
@@ -89,10 +93,13 @@ public class MovimentacaoService {
   }
 
   private MovimentacaoResponse executarEstorno(
-      Long movimentacaoOrigemId, EstornoRequest dados, LocalDate dataReferencia) {
+      Long movimentacaoOrigemId,
+      EstornoRequest dados,
+      String loginUsuario,
+      LocalDate dataReferencia) {
     exigirPreenchido(dados, "dados do estorno");
     MovimentacaoEstoque origem = buscarMovimentacao(movimentacaoOrigemId);
-    Usuario usuario = buscarUsuario(dados.usuarioId());
+    Usuario usuario = buscarUsuarioPorLogin(loginUsuario);
     garantirSemEstornoAnterior(origem.getId());
 
     MovimentacaoEstoque estorno =
@@ -121,12 +128,11 @@ public class MovimentacaoService {
             () -> new RecursoNaoEncontradoException("Lote não encontrado para o id " + idValidado));
   }
 
-  private Usuario buscarUsuario(Long usuarioId) {
-    Long idValidado = exigirPreenchido(usuarioId, "usuarioId");
+  private Usuario buscarUsuarioPorLogin(String login) {
     return usuarios
-        .findById(idValidado)
+        .findByLogin(login)
         .orElseThrow(() ->
-            new RecursoNaoEncontradoException("Usuário não encontrado para o id " + idValidado));
+            new RecursoNaoEncontradoException("Usuário não encontrado para o login " + login));
   }
 
   private MovimentacaoEstoque buscarMovimentacao(Long movimentacaoId) {

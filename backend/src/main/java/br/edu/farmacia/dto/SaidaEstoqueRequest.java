@@ -9,5 +9,4 @@ public record SaidaEstoqueRequest(
     @NotNull(message = "O campo quantidade é obrigatório.")
         @Positive(message = "O campo quantidade deve ser maior que zero.")
         Integer quantidade,
-    @NotBlank(message = "O campo setorDestino é obrigatório.") String setorDestino,
-    @NotNull(message = "O campo usuarioId é obrigatório.") Long usuarioId) {}
+    @NotBlank(message = "O campo setorDestino é obrigatório.") String setorDestino) {}

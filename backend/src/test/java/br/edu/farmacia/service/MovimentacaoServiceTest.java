@@ -40,6 +40,7 @@ class MovimentacaoServiceTest {
 
   private static final String FABRICANTE = "Laboratório Central";
   private static final String SETOR_UTI = "UTI Adulto";
+  private static final String LOGIN_INEXISTENTE = "usuario.inexistente";
   private static final LocalDate HOJE = LocalDate.of(2026, 11, 28);
   private static final LocalDate VALIDADE_PADRAO = LocalDate.of(2027, 12, 31);
   private static final LocalDateTime ENTRADA_PADRAO = LocalDateTime.of(2026, 11, 20, 9, 0);
@@ -59,7 +60,8 @@ class MovimentacaoServiceTest {
     Usuario farmaceutico = salvarUsuario("farm.entrada", Perfil.FARMACEUTICO);
 
     MovimentacaoResponse resposta =
-        service.registrarEntrada(new EntradaEstoqueRequest(lote.getId(), 25, farmaceutico.getId()));
+        service.registrarEntrada(
+            new EntradaEstoqueRequest(lote.getId(), 25), farmaceutico.getLogin());
     esvaziarMemoria();
 
     Lote loteNoBanco = lotes.findById(lote.getId()).orElseThrow();
@@ -73,6 +75,8 @@ class MovimentacaoServiceTest {
     assertEquals("L-ENT-01", resposta.numeroLote());
     assertEquals(produto.getId(), resposta.produtoId());
     assertEquals("Dipirona", resposta.produtoNome());
+    assertEquals(farmaceutico.getId(), resposta.registradoPorId());
+    assertEquals(farmaceutico.getNomeCompleto(), resposta.registradoPorNome());
     assertNull(resposta.movimentacaoOrigemId());
   }
 
@@ -86,7 +90,7 @@ class MovimentacaoServiceTest {
 
     List<MovimentacaoResponse> respostas =
         service.registrarSaidaEmData(
-            new SaidaEstoqueRequest(produto.getId(), 40, SETOR_UTI, auxiliar.getId()), HOJE);
+            new SaidaEstoqueRequest(produto.getId(), 40, SETOR_UTI), auxiliar.getLogin(), HOJE);
     esvaziarMemoria();
 
     assertEquals(2, respostas.size());
@@ -110,14 +114,15 @@ class MovimentacaoServiceTest {
 
     List<MovimentacaoResponse> saidas =
         service.registrarSaida(
-            new SaidaEstoqueRequest(produto.getId(), 10, "Pediatria", auxiliar.getId()));
+            new SaidaEstoqueRequest(produto.getId(), 10, "Pediatria"), auxiliar.getLogin());
     assertEquals(1, saidas.size());
     assertEquals(20, lotes.findById(lote.getId()).orElseThrow().getQuantidadeAtual());
 
     SaidaEstoqueRequest pedidoAcimaDoSaldo =
-        new SaidaEstoqueRequest(produto.getId(), 25, SETOR_UTI, auxiliar.getId());
+        new SaidaEstoqueRequest(produto.getId(), 25, SETOR_UTI);
     assertThrows(
-        SaldoInsuficienteException.class, () -> service.registrarSaida(pedidoAcimaDoSaldo));
+        SaldoInsuficienteException.class,
+        () -> service.registrarSaida(pedidoAcimaDoSaldo, auxiliar.getLogin()));
     assertEquals(20, lotes.findById(lote.getId()).orElseThrow().getQuantidadeAtual());
   }
 
@@ -132,22 +137,23 @@ class MovimentacaoServiceTest {
     MovimentacaoResponse saida =
         service
             .registrarSaida(
-                new SaidaEstoqueRequest(produto.getId(), 20, SETOR_UTI, auxiliar.getId()))
+                new SaidaEstoqueRequest(produto.getId(), 20, SETOR_UTI), auxiliar.getLogin())
             .getFirst();
     assertEquals(30, lotes.findById(lote.getId()).orElseThrow().getQuantidadeAtual());
 
     Long saidaId = saida.id();
-    EstornoRequest pedidoEstorno = new EstornoRequest("Lançamento em setor errado", rt.getId());
-    MovimentacaoResponse estorno = service.registrarEstorno(saidaId, pedidoEstorno);
+    EstornoRequest pedidoEstorno = new EstornoRequest("Lançamento em setor errado");
+    MovimentacaoResponse estorno = service.registrarEstorno(saidaId, pedidoEstorno, rt.getLogin());
     esvaziarMemoria();
 
     assertEquals(TipoMovimentacao.ESTORNO, estorno.tipo());
     assertEquals(saidaId, estorno.movimentacaoOrigemId());
     assertEquals(50, lotes.findById(lote.getId()).orElseThrow().getQuantidadeAtual());
 
-    EstornoRequest segundoEstorno = new EstornoRequest("Tentativa duplicada", rt.getId());
+    EstornoRequest segundoEstorno = new EstornoRequest("Tentativa duplicada");
     assertThrows(
-        RegraNegocioException.class, () -> service.registrarEstorno(saidaId, segundoEstorno));
+        RegraNegocioException.class,
+        () -> service.registrarEstorno(saidaId, segundoEstorno, rt.getLogin()));
     assertEquals(50, lotes.findById(lote.getId()).orElseThrow().getQuantidadeAtual());
   }
 
@@ -159,10 +165,10 @@ class MovimentacaoServiceTest {
     Usuario rt = salvarUsuario("rt.estorno2", Perfil.FARMACEUTICO_RT);
 
     MovimentacaoResponse entrada =
-        service.registrarEntrada(new EntradaEstoqueRequest(lote.getId(), 20, auxiliar.getId()));
+        service.registrarEntrada(new EntradaEstoqueRequest(lote.getId(), 20), auxiliar.getLogin());
     MovimentacaoResponse estorno =
         service.registrarEstornoEmData(
-            entrada.id(), new EstornoRequest("Quantidade digitada incorreta", rt.getId()), HOJE);
+            entrada.id(), new EstornoRequest("Quantidade digitada incorreta"), rt.getLogin(), HOJE);
     esvaziarMemoria();
 
     assertEquals(entrada.id(), estorno.movimentacaoOrigemId());
@@ -175,26 +181,24 @@ class MovimentacaoServiceTest {
     Lote lote = salvarLote(produto, "L-404", VALIDADE_PADRAO, 20);
     Usuario rt = salvarUsuario("rt.404", Perfil.FARMACEUTICO_RT);
 
-    EntradaEstoqueRequest entradaLoteInexistente =
-        new EntradaEstoqueRequest(ID_INEXISTENTE, 10, rt.getId());
-    EntradaEstoqueRequest entradaUsuarioInexistente =
-        new EntradaEstoqueRequest(lote.getId(), 10, ID_INEXISTENTE);
+    EntradaEstoqueRequest entradaLoteInexistente = new EntradaEstoqueRequest(ID_INEXISTENTE, 10);
+    EntradaEstoqueRequest entradaValida = new EntradaEstoqueRequest(lote.getId(), 10);
     SaidaEstoqueRequest saidaProdutoInexistente =
-        new SaidaEstoqueRequest(ID_INEXISTENTE, 10, SETOR_UTI, rt.getId());
-    EstornoRequest estornoValido = new EstornoRequest("Correção", rt.getId());
+        new SaidaEstoqueRequest(ID_INEXISTENTE, 10, SETOR_UTI);
+    EstornoRequest estornoValido = new EstornoRequest("Correção");
 
     assertThrows(
         RecursoNaoEncontradoException.class,
-        () -> service.registrarEntrada(entradaLoteInexistente));
+        () -> service.registrarEntrada(entradaLoteInexistente, rt.getLogin()));
     assertThrows(
         RecursoNaoEncontradoException.class,
-        () -> service.registrarEntrada(entradaUsuarioInexistente));
+        () -> service.registrarEntrada(entradaValida, LOGIN_INEXISTENTE));
     assertThrows(
         RecursoNaoEncontradoException.class,
-        () -> service.registrarSaidaEmData(saidaProdutoInexistente, HOJE));
+        () -> service.registrarSaidaEmData(saidaProdutoInexistente, rt.getLogin(), HOJE));
     assertThrows(
         RecursoNaoEncontradoException.class,
-        () -> service.registrarEstornoEmData(ID_INEXISTENTE, estornoValido, HOJE));
+        () -> service.registrarEstornoEmData(ID_INEXISTENTE, estornoValido, rt.getLogin(), HOJE));
   }
 
   @Test
@@ -202,19 +206,23 @@ class MovimentacaoServiceTest {
     Produto produto = salvarProduto("MED-NULL", "Gaze Estéril");
     Lote lote = salvarLote(produto, "L-NULL", VALIDADE_PADRAO, 20);
     Usuario auxiliar = salvarUsuario("aux.null", Perfil.AUXILIAR);
-    EntradaEstoqueRequest entradaSemQuantidade =
-        new EntradaEstoqueRequest(lote.getId(), null, auxiliar.getId());
-    EstornoRequest estornoPadrao = new EstornoRequest("Erro", auxiliar.getId());
+    EntradaEstoqueRequest entradaSemQuantidade = new EntradaEstoqueRequest(lote.getId(), null);
+    EstornoRequest estornoPadrao = new EstornoRequest("Erro");
 
-    assertThrows(DadoInvalidoException.class, () -> service.registrarEntrada(null));
-    assertThrows(DadoInvalidoException.class, () -> service.registrarEntrada(entradaSemQuantidade));
-    assertThrows(DadoInvalidoException.class, () -> service.registrarSaidaEmData(null, HOJE));
+    assertThrows(
+        DadoInvalidoException.class, () -> service.registrarEntrada(null, auxiliar.getLogin()));
     assertThrows(
         DadoInvalidoException.class,
-        () -> service.registrarEstornoEmData(null, estornoPadrao, HOJE));
+        () -> service.registrarEntrada(entradaSemQuantidade, auxiliar.getLogin()));
     assertThrows(
         DadoInvalidoException.class,
-        () -> service.registrarEstornoEmData(lote.getId(), null, HOJE));
+        () -> service.registrarSaidaEmData(null, auxiliar.getLogin(), HOJE));
+    assertThrows(
+        DadoInvalidoException.class,
+        () -> service.registrarEstornoEmData(null, estornoPadrao, auxiliar.getLogin(), HOJE));
+    assertThrows(
+        DadoInvalidoException.class,
+        () -> service.registrarEstornoEmData(lote.getId(), null, auxiliar.getLogin(), HOJE));
   }
 
   private Produto salvarProduto(String codigo, String nome) {
