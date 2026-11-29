@@ -44,10 +44,10 @@ public class HistoricoController {
     @ApiResponse(responseCode = "200", description = "Histórico de movimentações"),
     @ApiResponse(
         responseCode = "400",
-        description = "Filtro com formato inválido (ex.: data fora de AAAA-MM-DD)",
+        description = "Filtro com formato inválido (ex.: data fora de AAAA-MM-DD ou tipo inválido)",
         content = @Content(schema = @Schema(implementation = ErroResponse.class))),
-    @ApiResponse(responseCode = "401", description = "Não autenticado"),
-    @ApiResponse(responseCode = "403", description = "Perfil sem permissão")
+    @ApiResponse(responseCode = "401", description = "Não autenticado", content = @Content),
+    @ApiResponse(responseCode = "403", description = "Perfil sem permissão", content = @Content)
   })
   public List<MovimentacaoResponse> listar(
       @Parameter(description = "Filtrar por ID do produto") @RequestParam(required = false)
