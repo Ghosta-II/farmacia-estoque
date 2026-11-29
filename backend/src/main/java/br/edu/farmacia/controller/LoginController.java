@@ -1,10 +1,13 @@
 package br.edu.farmacia.controller;
 
+import br.edu.farmacia.dto.ErroResponse;
 import br.edu.farmacia.dto.LoginRequest;
 import br.edu.farmacia.dto.LoginResponse;
 import br.edu.farmacia.dto.UsuarioLogadoResponse;
 import br.edu.farmacia.service.LoginService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
@@ -41,7 +44,14 @@ public class LoginController {
               + "Rota pública; não exige token.")
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Autenticação realizada com sucesso"),
-    @ApiResponse(responseCode = "401", description = "Login/senha inválidos ou conta desativada")
+    @ApiResponse(
+        responseCode = "400",
+        description = "Requisição inválida ou JSON malformado",
+        content = @Content(schema = @Schema(implementation = ErroResponse.class))),
+    @ApiResponse(
+        responseCode = "401",
+        description = "Login/senha inválidos ou conta desativada",
+        content = @Content)
   })
   public ResponseEntity<LoginResponse> entrar(@RequestBody LoginRequest pedido) {
     Optional<String> token = loginService.entrar(pedido.login(), pedido.senha());
@@ -58,7 +68,10 @@ public class LoginController {
       description = "Retorna o login e o perfil extraídos do token JWT atual.")
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Dados do usuário autenticado"),
-    @ApiResponse(responseCode = "401", description = "Token ausente, inválido ou expirado")
+    @ApiResponse(
+        responseCode = "401",
+        description = "Token ausente, inválido ou expirado",
+        content = @Content)
   })
   public UsuarioLogadoResponse eu(@AuthenticationPrincipal Jwt token) {
     return new UsuarioLogadoResponse(token.getSubject(), token.getClaimAsString("scope"));
