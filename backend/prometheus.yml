@@ -1,0 +1,10 @@
+# De onde o Prometheus coleta as metricas e de quanto em quanto tempo.
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'farmacia-backend'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      # A aplicacao roda fora do Docker, na porta 8080 da maquina.
+      - targets: ['host.docker.internal:8080']
