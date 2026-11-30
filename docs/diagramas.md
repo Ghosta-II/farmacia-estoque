@@ -10,7 +10,7 @@ Esta seção mostra os atores do sistema e o que cada um pode fazer. Os quatro a
 
 Os atores ficam fora do retângulo do sistema, e a linha simples liga cada ator aos casos de uso que ele executa. A seta "generaliza" aponta do ator mais específico para o mais geral, e a seta tracejada «include» liga um caso de uso a uma parte que sempre acontece dentro dele.
 
-MERMAID 1
+<img width="3336" height="3070" alt="DIAGRAMA 1" src="https://github.com/user-attachments/assets/96e2e203-3967-42ad-a611-fdd882cf0003" />
 
 ### TABELA — CASOS DE USO
 
@@ -45,7 +45,7 @@ As classes de domínio ficam no pacote entity, com exceção de RegraFefo, que f
 
 Cada caixa mostra a classe, os atributos com seus tipos e os métodos, sem os construtores, os get e is e os métodos privados que só conferem ou ajustam o valor de um campo, como exigirTexto(); o sinal + indica público, o sinal - indica privado, o sinal ~ indica visível só no pacote, o método sublinhado é estático e o método em itálico é abstrato. Os números nas pontas das linhas são as multiplicidades, e nos métodos com muitos parâmetros aparecem só os nomes dos parâmetros.
 
-MERMAID 2
+<img width="3667" height="5543" alt="DIAGRAMA 2" src="https://github.com/user-attachments/assets/2b08c79e-511a-45fd-95c7-9732e2c79c05" />
 
 ### 2.2 CLASSES DAS CAMADAS DA APLICAÇÃO
 
@@ -55,13 +55,13 @@ As classes das camadas seguem o caminho controller, service e repository. Cada c
 
 Este diagrama mostra as classes que tratam produtos, lotes, movimentações, histórico e alertas. A seta cheia indica uma referência recebida pelo construtor, e o losango preenchido entre MovimentacaoService e RegraFefo indica composição.
 
-MERMAID 3
+<img width="5624" height="3500" alt="DIAGRAMA 3" src="https://github.com/user-attachments/assets/192dcae2-1b6d-4f93-9d16-b3ecee9fa3c6" />
 
 #### DIAGRAMA — CAMADAS DE ACESSO E CONTAS
 
 Este diagrama mostra as classes de login e de gerenciamento de contas. A seta cheia indica uma referência recebida pelo construtor, e a seta tracejada indica que SegurancaConfig cria o objeto.
 
-MERMAID 4
+<img width="3832" height="1734" alt="DIAGRAMA 4" src="https://github.com/user-attachments/assets/d306c23a-32c0-45a0-bf64-50632040df2b" />
 
 ### 2.3 HIERARQUIA DE EXCEÇÕES
 
@@ -71,7 +71,7 @@ As exceções de negócio ficam no pacote exception, e o TratadorDeErros fica no
 
 As linhas com triângulo vazio indicam herança. As setas tracejadas saem do TratadorDeErros e mostram, no rótulo, o código de resposta gerado para cada exceção.
 
-MERMAID 5
+<img width="4643" height="1646" alt="DIAGRAMA 5" src="https://github.com/user-attachments/assets/544441b9-f863-456a-9cf9-246c9049369d" />
 
 ## 3. DIAGRAMA DE ENTIDADE-RELACIONAMENTO
 
@@ -81,7 +81,7 @@ Esta seção mostra as quatro tabelas do banco PostgreSQL, criadas pela migraç�
 
 Cada caixa é uma tabela com o tipo, o nome e a chave de cada coluna, em que PK é a chave primária, FK é a chave estrangeira, UK é o valor que não se repete na tabela e o texto entre aspas traz o tamanho máximo e as restrições. As marcas nas pontas das linhas mostram as cardinalidades, explicadas na tabela seguinte.
 
-MERMAID 6
+<img width="2115" height="2900" alt="DIAGRAMA 6" src="https://github.com/user-attachments/assets/eb60eea2-5342-4a2c-9315-1ad2011fdfa6" />
 
 ### TABELA — CARDINALIDADES
 
@@ -106,7 +106,7 @@ O usuário informa login e senha na tela de login, e o sistema devolve um token 
 
 O primeiro bloco alt mostra os resultados possíveis da conferência feita pelo LoginService, na ordem em que ela acontece: primeiro a busca da conta, depois a situação da conta e só então a senha. O pedido que chega sem o login ou sem a senha é recusado antes dessa conferência, sem consultar o banco. O segundo bloco alt mostra a resposta que a tela recebe em cada caso.
 
-MERMAID 7
+<img width="4635" height="4072" alt="DIAGRAMA 7" src="https://github.com/user-attachments/assets/199dc825-2e82-4344-af72-992e64a04f91" />
 
 ### 4.2 REGISTRAR CHEGADA DE LOTE NOVO
 
@@ -116,7 +116,7 @@ O Farmacêutico ou o Farmacêutico RT cadastra um lote novo de um produto ativo 
 
 Os blocos break mostram as recusas, na ordem em que são conferidas. LoteService e MovimentacaoService participam da mesma transação; por isso, uma recusa na entrada inicial desfaz também a gravação do lote.
 
-MERMAID 8
+<img width="8023" height="5112" alt="DIAGRAMA 8" src="https://github.com/user-attachments/assets/b22d1b42-6b74-4a2d-9c69-9cf9a2021466" />
 
 ### 4.3 REGISTRAR SAÍDA POR FEFO
 
@@ -126,7 +126,7 @@ O usuário do estoque informa só o produto, a quantidade e o setor de destino (
 
 O bloco alt mostra as duas recusas por falta de estoque e o caminho de sucesso. O bloco loop repete a baixa lote a lote até completar a quantidade pedida.
 
-MERMAID 9
+<img width="9376" height="5416" alt="DIAGRAMA 9" src="https://github.com/user-attachments/assets/464156b6-90ad-4f67-ac74-a5586221e6f8" />
 
 ### 4.4 ESTORNAR MOVIMENTAÇÃO
 
@@ -136,7 +136,7 @@ Só o Farmacêutico RT estorna uma movimentação, e precisa informar o motivo (
 
 O primeiro bloco alt mostra a camada de segurança, que confere o token e o perfil antes de chamar o controller. No caminho autorizado, os blocos break mostram as recusas, e as notas resumem as recusas do @Valid, da conta de quem estorna e do lote. O último bloco alt mostra como TipoMovimentacao.reverterNoLote() desfaz no lote o efeito da movimentação original.
 
-MERMAID 10
+<img width="9298" height="5770" alt="DIAGRAMA 10" src="https://github.com/user-attachments/assets/7784e3c4-fe71-470e-8843-01932645cebf" />
 
 ### 4.5 CONSULTAR PAINEL DE ALERTAS
 
@@ -146,7 +146,7 @@ O usuário do estoque abre a tela Alertas e vê quatro listas: lotes vencidos, l
 
 O primeiro loop percorre os lotes em ordem de validade, soma o saldo de cada produto e separa os alertas de validade. O segundo loop percorre os produtos ativos em ordem de nome e compara o saldo com o estoque mínimo.
 
-MERMAID 11
+<img width="5055" height="4012" alt="DIAGRAMA 11" src="https://github.com/user-attachments/assets/7918c10f-e9c7-4b70-84cf-0dada6183632" />
 
 ## 5. DIAGRAMA DE ATIVIDADES
 
@@ -156,7 +156,7 @@ Esta seção mostra, passo a passo, as decisões que o sistema toma numa saída 
 
 Os retângulos são ações, os losangos são decisões e os círculos marcam o início e o fim. Cada recusa encerra a operação sem gravar nada.
 
-MERMAID 12
+<img width="1912" height="6939" alt="DIAGRAMA 12" src="https://github.com/user-attachments/assets/f3b9095d-8f82-445e-8ffd-d18bebe3762d" />
 
 ## 6. DIAGRAMAS DE ESTADOS
 
@@ -170,7 +170,7 @@ O lote nasce ativo e só deixa de estar ativo quando é desativado (RN08, RN15).
 
 O estado Ativo contém os três subestados de validade, e as setas entre Válido, A vencer e Vencido representam a passagem do tempo. O losango é a escolha do subestado pela data, feita no cadastro e a cada alteração da validade.
 
-MERMAID 13
+<img width="3931" height="1416" alt="DIAGRAMA 13" src="https://github.com/user-attachments/assets/9e28bd82-09ff-467f-a5fb-2d20c944cc15" />
 
 ### 6.2 MOVIMENTAÇÃO
 
@@ -180,7 +180,7 @@ Uma movimentação nunca é alterada nem apagada (RN07). O que muda com o tempo 
 
 Entradas e saídas começam em Registrada e passam a Estornada quando o Farmacêutico RT registra o estorno, que nasce como uma nova movimentação no estado Estorno registrado. Os dois estados com seta para o fim são finais, porque a movimentação estornada não recebe outro estorno e o estorno não pode ser estornado.
 
-MERMAID 14
+<img width="3304" height="784" alt="DIAGRAMA 14" src="https://github.com/user-attachments/assets/3eb4c1f0-1814-4203-b66d-a0a1d5e84f40" />
 
 ## 7. DIAGRAMA DE ARQUITETURA EM CAMADAS
 
@@ -190,7 +190,7 @@ Esta seção mostra como o sistema está dividido em camadas, no padrão MVC ada
 
 As setas cheias mostram o caminho de um pedido, da tela até o PostgreSQL, passando pela camada de segurança, pelo controller, pelo serviço, pelas entidades e pelos repositórios. As setas tracejadas mostram o apoio dos pacotes config, dto e exception às camadas principais, e a seta tracejada que sai da aplicação mostra que ela entrega ao navegador os arquivos das telas.
 
-MERMAID 15
+<img width="1882" height="4042" alt="DIAGRAMA 15" src="https://github.com/user-attachments/assets/0ed577ae-0196-4f55-b20d-298333488a7b" />
 
 ## 8. DIAGRAMA DE IMPLANTAÇÃO
 
@@ -200,4 +200,4 @@ Esta seção mostra onde cada parte do sistema roda e como as partes se comunica
 
 O navegador acessa a aplicação pela porta 8080, a aplicação grava os dados no PostgreSQL e o Prometheus coleta as métricas da aplicação a cada 5 segundos. Na integração contínua, o job sobe um PostgreSQL 18 temporário e roda a compilação, as verificações de formatação e de padrões de código e os testes.
 
-MERMAID 16
+<img width="2858" height="1385" alt="DIAGRAMA 16" src="https://github.com/user-attachments/assets/1808c5f4-dcc9-47f7-98b7-bf55fa3afb2d" />
