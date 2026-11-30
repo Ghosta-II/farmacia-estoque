@@ -1,7 +1,7 @@
-package br.edu.farmacia.domain;
+package br.edu.farmacia.entity;
 
-import br.edu.farmacia.domain.exception.DadoInvalidoException;
-import br.edu.farmacia.domain.exception.RegraNegocioException;
+import br.edu.farmacia.exception.DadoInvalidoException;
+import br.edu.farmacia.exception.RegraNegocioException;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -107,7 +107,7 @@ public class MovimentacaoEstoque {
     return estorno;
   }
 
-  static void validarUsuarioParaEstoque(Usuario usuario) {
+  public static void validarUsuarioParaEstoque(Usuario usuario) {
     exigirPreenchido(usuario, "usuário responsável");
     if (!usuario.podeEntrar()) {
       throw new RegraNegocioException("Usuário inativo não pode registrar movimentações.");

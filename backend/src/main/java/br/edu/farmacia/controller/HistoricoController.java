@@ -1,8 +1,8 @@
 package br.edu.farmacia.controller;
 
-import br.edu.farmacia.domain.TipoMovimentacao;
 import br.edu.farmacia.dto.ErroResponse;
 import br.edu.farmacia.dto.MovimentacaoResponse;
+import br.edu.farmacia.entity.TipoMovimentacao;
 import br.edu.farmacia.service.HistoricoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

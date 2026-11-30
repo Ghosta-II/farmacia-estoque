@@ -1,6 +1,6 @@
-package br.edu.farmacia.domain;
+package br.edu.farmacia.entity;
 
-import br.edu.farmacia.domain.exception.RegraNegocioException;
+import br.edu.farmacia.exception.RegraNegocioException;
 import java.time.LocalDate;
 
 public enum TipoMovimentacao {

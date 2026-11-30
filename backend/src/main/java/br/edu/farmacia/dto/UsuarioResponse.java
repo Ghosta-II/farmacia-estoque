@@ -1,7 +1,7 @@
 package br.edu.farmacia.dto;
 
-import br.edu.farmacia.domain.Perfil;
-import br.edu.farmacia.domain.Usuario;
+import br.edu.farmacia.entity.Perfil;
+import br.edu.farmacia.entity.Usuario;
 import java.time.LocalDateTime;
 
 // O que a API mostra de uma conta. A senha e o hash dela nunca saem daqui.

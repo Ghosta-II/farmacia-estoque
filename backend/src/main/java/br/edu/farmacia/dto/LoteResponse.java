@@ -1,6 +1,6 @@
 package br.edu.farmacia.dto;
 
-import br.edu.farmacia.domain.Lote;
+import br.edu.farmacia.entity.Lote;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 

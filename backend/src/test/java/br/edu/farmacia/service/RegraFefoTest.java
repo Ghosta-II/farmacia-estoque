@@ -1,13 +1,19 @@
-package br.edu.farmacia.domain;
+package br.edu.farmacia.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import br.edu.farmacia.domain.exception.DadoInvalidoException;
-import br.edu.farmacia.domain.exception.LoteVencidoException;
-import br.edu.farmacia.domain.exception.RegraNegocioException;
-import br.edu.farmacia.domain.exception.SaldoInsuficienteException;
+import br.edu.farmacia.entity.Categoria;
+import br.edu.farmacia.entity.Lote;
+import br.edu.farmacia.entity.MovimentacaoEstoque;
+import br.edu.farmacia.entity.Perfil;
+import br.edu.farmacia.entity.Produto;
+import br.edu.farmacia.entity.Usuario;
+import br.edu.farmacia.exception.DadoInvalidoException;
+import br.edu.farmacia.exception.LoteVencidoException;
+import br.edu.farmacia.exception.RegraNegocioException;
+import br.edu.farmacia.exception.SaldoInsuficienteException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Arrays;

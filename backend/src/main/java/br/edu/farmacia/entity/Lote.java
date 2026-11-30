@@ -1,9 +1,9 @@
-package br.edu.farmacia.domain;
+package br.edu.farmacia.entity;
 
-import br.edu.farmacia.domain.exception.DadoInvalidoException;
-import br.edu.farmacia.domain.exception.LoteVencidoException;
-import br.edu.farmacia.domain.exception.RegraNegocioException;
-import br.edu.farmacia.domain.exception.SaldoInsuficienteException;
+import br.edu.farmacia.exception.DadoInvalidoException;
+import br.edu.farmacia.exception.LoteVencidoException;
+import br.edu.farmacia.exception.RegraNegocioException;
+import br.edu.farmacia.exception.SaldoInsuficienteException;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;

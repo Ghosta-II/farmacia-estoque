@@ -1,9 +1,12 @@
-package br.edu.farmacia.domain;
+package br.edu.farmacia.service;
 
-import br.edu.farmacia.domain.exception.DadoInvalidoException;
-import br.edu.farmacia.domain.exception.LoteVencidoException;
-import br.edu.farmacia.domain.exception.RegraNegocioException;
-import br.edu.farmacia.domain.exception.SaldoInsuficienteException;
+import br.edu.farmacia.entity.Lote;
+import br.edu.farmacia.entity.MovimentacaoEstoque;
+import br.edu.farmacia.entity.Usuario;
+import br.edu.farmacia.exception.DadoInvalidoException;
+import br.edu.farmacia.exception.LoteVencidoException;
+import br.edu.farmacia.exception.RegraNegocioException;
+import br.edu.farmacia.exception.SaldoInsuficienteException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;

@@ -6,14 +6,14 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import br.edu.farmacia.domain.Perfil;
-import br.edu.farmacia.domain.Usuario;
-import br.edu.farmacia.domain.exception.RecursoNaoEncontradoException;
-import br.edu.farmacia.domain.exception.RegraNegocioException;
 import br.edu.farmacia.dto.AlterarUsuarioRequest;
 import br.edu.farmacia.dto.CriarUsuarioRequest;
 import br.edu.farmacia.dto.TrocarSenhaRequest;
 import br.edu.farmacia.dto.UsuarioResponse;
+import br.edu.farmacia.entity.Perfil;
+import br.edu.farmacia.entity.Usuario;
+import br.edu.farmacia.exception.RecursoNaoEncontradoException;
+import br.edu.farmacia.exception.RegraNegocioException;
 import br.edu.farmacia.repository.UsuarioRepository;
 import java.util.List;
 import org.junit.jupiter.api.Test;

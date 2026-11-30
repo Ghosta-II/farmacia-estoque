@@ -1,7 +1,7 @@
 package br.edu.farmacia.dto;
 
-import br.edu.farmacia.domain.Categoria;
-import br.edu.farmacia.domain.Produto;
+import br.edu.farmacia.entity.Categoria;
+import br.edu.farmacia.entity.Produto;
 import java.time.LocalDateTime;
 
 public record ProdutoResponse(

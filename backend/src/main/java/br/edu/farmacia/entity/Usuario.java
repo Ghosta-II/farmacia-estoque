@@ -1,6 +1,6 @@
-package br.edu.farmacia.domain;
+package br.edu.farmacia.entity;
 
-import br.edu.farmacia.domain.exception.DadoInvalidoException;
+import br.edu.farmacia.exception.DadoInvalidoException;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;

@@ -8,11 +8,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import br.edu.farmacia.domain.TipoMovimentacao;
 import br.edu.farmacia.dto.EntradaEstoqueRequest;
 import br.edu.farmacia.dto.EstornoRequest;
 import br.edu.farmacia.dto.MovimentacaoResponse;
 import br.edu.farmacia.dto.SaidaEstoqueRequest;
+import br.edu.farmacia.entity.TipoMovimentacao;
 import br.edu.farmacia.service.MovimentacaoService;
 import java.time.LocalDateTime;
 import java.util.List;
