@@ -1,13 +1,13 @@
 package br.edu.farmacia.service;
 
-import br.edu.farmacia.domain.Lote;
-import br.edu.farmacia.domain.Produto;
-import br.edu.farmacia.domain.exception.DadoInvalidoException;
-import br.edu.farmacia.domain.exception.RecursoNaoEncontradoException;
-import br.edu.farmacia.domain.exception.RegraNegocioException;
 import br.edu.farmacia.dto.AlterarLoteRequest;
 import br.edu.farmacia.dto.CriarLoteRequest;
 import br.edu.farmacia.dto.LoteResponse;
+import br.edu.farmacia.entity.Lote;
+import br.edu.farmacia.entity.Produto;
+import br.edu.farmacia.exception.DadoInvalidoException;
+import br.edu.farmacia.exception.RecursoNaoEncontradoException;
+import br.edu.farmacia.exception.RegraNegocioException;
 import br.edu.farmacia.repository.LoteRepository;
 import br.edu.farmacia.repository.ProdutoRepository;
 import java.time.LocalDateTime;

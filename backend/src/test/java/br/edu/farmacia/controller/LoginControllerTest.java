@@ -5,8 +5,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import br.edu.farmacia.domain.Perfil;
-import br.edu.farmacia.domain.Usuario;
+import br.edu.farmacia.entity.Perfil;
+import br.edu.farmacia.entity.Usuario;
 import br.edu.farmacia.repository.UsuarioRepository;
 import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.Test;

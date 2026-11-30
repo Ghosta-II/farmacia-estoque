@@ -1,4 +1,4 @@
-package br.edu.farmacia.domain;
+package br.edu.farmacia.entity;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import br.edu.farmacia.domain.exception.DadoInvalidoException;
+import br.edu.farmacia.exception.DadoInvalidoException;
 import org.junit.jupiter.api.Test;
 
 class UsuarioTest {

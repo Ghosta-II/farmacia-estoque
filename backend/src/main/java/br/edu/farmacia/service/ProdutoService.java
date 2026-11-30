@@ -1,11 +1,11 @@
 package br.edu.farmacia.service;
 
-import br.edu.farmacia.domain.Produto;
-import br.edu.farmacia.domain.exception.DadoInvalidoException;
-import br.edu.farmacia.domain.exception.RecursoNaoEncontradoException;
-import br.edu.farmacia.domain.exception.RegraNegocioException;
 import br.edu.farmacia.dto.ProdutoRequest;
 import br.edu.farmacia.dto.ProdutoResponse;
+import br.edu.farmacia.entity.Produto;
+import br.edu.farmacia.exception.DadoInvalidoException;
+import br.edu.farmacia.exception.RecursoNaoEncontradoException;
+import br.edu.farmacia.exception.RegraNegocioException;
 import br.edu.farmacia.repository.ProdutoRepository;
 import java.util.List;
 import java.util.Optional;

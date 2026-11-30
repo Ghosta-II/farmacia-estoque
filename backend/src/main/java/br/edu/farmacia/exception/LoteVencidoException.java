@@ -1,4 +1,4 @@
-package br.edu.farmacia.domain.exception;
+package br.edu.farmacia.exception;
 
 public class LoteVencidoException extends RegraNegocioException {
 

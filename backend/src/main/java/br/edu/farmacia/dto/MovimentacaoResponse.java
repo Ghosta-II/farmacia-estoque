@@ -1,10 +1,10 @@
 package br.edu.farmacia.dto;
 
-import br.edu.farmacia.domain.Lote;
-import br.edu.farmacia.domain.MovimentacaoEstoque;
-import br.edu.farmacia.domain.Produto;
-import br.edu.farmacia.domain.TipoMovimentacao;
-import br.edu.farmacia.domain.Usuario;
+import br.edu.farmacia.entity.Lote;
+import br.edu.farmacia.entity.MovimentacaoEstoque;
+import br.edu.farmacia.entity.Produto;
+import br.edu.farmacia.entity.TipoMovimentacao;
+import br.edu.farmacia.entity.Usuario;
 import java.time.LocalDateTime;
 import java.util.Optional;
 

@@ -1,6 +1,6 @@
 package br.edu.farmacia.service;
 
-import br.edu.farmacia.domain.Usuario;
+import br.edu.farmacia.entity.Usuario;
 import br.edu.farmacia.repository.UsuarioRepository;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;

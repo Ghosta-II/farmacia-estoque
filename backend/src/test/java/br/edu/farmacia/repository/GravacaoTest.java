@@ -5,11 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import br.edu.farmacia.domain.Categoria;
-import br.edu.farmacia.domain.Lote;
-import br.edu.farmacia.domain.Perfil;
-import br.edu.farmacia.domain.Produto;
-import br.edu.farmacia.domain.Usuario;
+import br.edu.farmacia.entity.Categoria;
+import br.edu.farmacia.entity.Lote;
+import br.edu.farmacia.entity.Perfil;
+import br.edu.farmacia.entity.Produto;
+import br.edu.farmacia.entity.Usuario;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import java.time.LocalDate;

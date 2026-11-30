@@ -6,12 +6,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import br.edu.farmacia.domain.Categoria;
-import br.edu.farmacia.domain.Produto;
-import br.edu.farmacia.domain.exception.RecursoNaoEncontradoException;
-import br.edu.farmacia.domain.exception.RegraNegocioException;
 import br.edu.farmacia.dto.ProdutoRequest;
 import br.edu.farmacia.dto.ProdutoResponse;
+import br.edu.farmacia.entity.Categoria;
+import br.edu.farmacia.entity.Produto;
+import br.edu.farmacia.exception.RecursoNaoEncontradoException;
+import br.edu.farmacia.exception.RegraNegocioException;
 import br.edu.farmacia.repository.ProdutoRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;

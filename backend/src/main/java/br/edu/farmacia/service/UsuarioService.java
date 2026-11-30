@@ -1,12 +1,12 @@
 package br.edu.farmacia.service;
 
-import br.edu.farmacia.domain.Usuario;
-import br.edu.farmacia.domain.exception.RecursoNaoEncontradoException;
-import br.edu.farmacia.domain.exception.RegraNegocioException;
 import br.edu.farmacia.dto.AlterarUsuarioRequest;
 import br.edu.farmacia.dto.CriarUsuarioRequest;
 import br.edu.farmacia.dto.TrocarSenhaRequest;
 import br.edu.farmacia.dto.UsuarioResponse;
+import br.edu.farmacia.entity.Usuario;
+import br.edu.farmacia.exception.RecursoNaoEncontradoException;
+import br.edu.farmacia.exception.RegraNegocioException;
 import br.edu.farmacia.repository.UsuarioRepository;
 import java.util.List;
 import org.springframework.security.crypto.password.PasswordEncoder;

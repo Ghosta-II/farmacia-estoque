@@ -1,4 +1,4 @@
-package br.edu.farmacia.domain;
+package br.edu.farmacia.entity;
 
 public enum Perfil {
   AUXILIAR,

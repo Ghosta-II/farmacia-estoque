@@ -1,6 +1,6 @@
 package br.edu.farmacia.repository;
 
-import br.edu.farmacia.domain.Usuario;
+import br.edu.farmacia.entity.Usuario;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;

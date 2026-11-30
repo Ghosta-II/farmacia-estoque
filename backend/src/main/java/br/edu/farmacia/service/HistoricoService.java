@@ -1,8 +1,8 @@
 package br.edu.farmacia.service;
 
-import br.edu.farmacia.domain.MovimentacaoEstoque;
-import br.edu.farmacia.domain.TipoMovimentacao;
 import br.edu.farmacia.dto.MovimentacaoResponse;
+import br.edu.farmacia.entity.MovimentacaoEstoque;
+import br.edu.farmacia.entity.TipoMovimentacao;
 import br.edu.farmacia.repository.MovimentacaoEstoqueRepository;
 import java.time.LocalDate;
 import java.util.ArrayList;

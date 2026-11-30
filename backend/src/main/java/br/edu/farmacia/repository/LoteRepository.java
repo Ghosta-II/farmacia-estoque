@@ -1,6 +1,6 @@
 package br.edu.farmacia.repository;
 
-import br.edu.farmacia.domain.Lote;
+import br.edu.farmacia.entity.Lote;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 

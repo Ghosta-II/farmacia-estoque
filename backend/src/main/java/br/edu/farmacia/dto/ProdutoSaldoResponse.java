@@ -1,6 +1,6 @@
 package br.edu.farmacia.dto;
 
-import br.edu.farmacia.domain.Produto;
+import br.edu.farmacia.entity.Produto;
 
 // Um produto com o saldo dele: a soma das quantidades dos lotes ativos.
 public record ProdutoSaldoResponse(

@@ -1,10 +1,10 @@
 package br.edu.farmacia.service;
 
-import br.edu.farmacia.domain.Lote;
-import br.edu.farmacia.domain.Produto;
 import br.edu.farmacia.dto.AlertasResponse;
 import br.edu.farmacia.dto.LoteResponse;
 import br.edu.farmacia.dto.ProdutoSaldoResponse;
+import br.edu.farmacia.entity.Lote;
+import br.edu.farmacia.entity.Produto;
 import br.edu.farmacia.repository.LoteRepository;
 import br.edu.farmacia.repository.ProdutoRepository;
 import java.time.LocalDate;

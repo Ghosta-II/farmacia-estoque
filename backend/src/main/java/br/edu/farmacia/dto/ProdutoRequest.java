@@ -1,6 +1,6 @@
 package br.edu.farmacia.dto;
 
-import br.edu.farmacia.domain.Categoria;
+import br.edu.farmacia.entity.Categoria;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;

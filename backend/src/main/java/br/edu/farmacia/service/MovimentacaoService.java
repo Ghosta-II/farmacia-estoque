@@ -1,16 +1,15 @@
 package br.edu.farmacia.service;
 
-import br.edu.farmacia.domain.Lote;
-import br.edu.farmacia.domain.MovimentacaoEstoque;
-import br.edu.farmacia.domain.RegraFefo;
-import br.edu.farmacia.domain.Usuario;
-import br.edu.farmacia.domain.exception.DadoInvalidoException;
-import br.edu.farmacia.domain.exception.RecursoNaoEncontradoException;
-import br.edu.farmacia.domain.exception.RegraNegocioException;
 import br.edu.farmacia.dto.EntradaEstoqueRequest;
 import br.edu.farmacia.dto.EstornoRequest;
 import br.edu.farmacia.dto.MovimentacaoResponse;
 import br.edu.farmacia.dto.SaidaEstoqueRequest;
+import br.edu.farmacia.entity.Lote;
+import br.edu.farmacia.entity.MovimentacaoEstoque;
+import br.edu.farmacia.entity.Usuario;
+import br.edu.farmacia.exception.DadoInvalidoException;
+import br.edu.farmacia.exception.RecursoNaoEncontradoException;
+import br.edu.farmacia.exception.RegraNegocioException;
 import br.edu.farmacia.repository.LoteRepository;
 import br.edu.farmacia.repository.MovimentacaoEstoqueRepository;
 import br.edu.farmacia.repository.ProdutoRepository;
