@@ -291,6 +291,7 @@ Os endereços valem depois que a aplicação e os contêineres estiverem no ar.
 | Saúde da aplicação | `localhost:8080/actuator/health` |
 | Métricas no formato do Prometheus | `localhost:8080/actuator/prometheus` |
 | Painel do Prometheus | `localhost:9090` |
+| Painel do Grafana | `localhost:3000` |
 
 Na documentação da API, chame `POST /api/login`, copie o token devolvido e informe-o no botão Authorize para testar as rotas protegidas.
 

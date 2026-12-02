@@ -1,0 +1,15 @@
+# De onde o Grafana le os dados: o Prometheus do mesmo compose.yaml.
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    # Dentro do Docker, um conteiner alcanca o outro pelo nome do servico.
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      # Mesmo intervalo de coleta do prometheus.yml.
+      timeInterval: 5s

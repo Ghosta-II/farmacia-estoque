@@ -1,0 +1,10 @@
+# Manda o Grafana carregar os paineis que estao em arquivo na pasta abaixo.
+apiVersion: 1
+
+providers:
+  - name: farmacia
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    options:
+      path: /var/lib/grafana/dashboards
