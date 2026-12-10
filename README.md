@@ -82,7 +82,7 @@ A tabela lista as principais tecnologias e as versões usadas no projeto.
 | Migrações | Flyway | Gerenciada pelo Spring Boot |
 | Segurança | Spring Security com token JWT (HS256) e senhas em BCrypt | Gerenciada pelo Spring Boot |
 | Documentação da API | springdoc-openapi (Swagger UI) | 3.0.2 |
-| Observabilidade | Spring Boot Actuator e Prometheus | Prometheus v3.16.0 |
+| Observabilidade | Spring Boot Actuator, Prometheus e Grafana | Prometheus v3.16.0, Grafana 13.3.1 |
 | Telas | HTML, CSS e JavaScript puro com Bootstrap | Bootstrap 5.3.9 |
 | Build | Maven com Maven Wrapper | Maven 3.10.1 |
 | Qualidade | Spotless (google-java-format) e Checkstyle | Spotless 3.11.0, Checkstyle 14.4.0 |
@@ -123,7 +123,9 @@ A tabela descreve as principais pastas e arquivos.
 | `backend/src/main/resources/static/` | Telas do sistema (HTML, CSS e JavaScript) |
 | `backend/src/main/resources/db/migration/` | Migrações Flyway, numeradas em ordem (V1, V2 e V3) |
 | `backend/src/test/java/br/edu/farmacia/` | Testes automatizados, nos mesmos pacotes do código-fonte |
-| `backend/compose.yaml` | Contêineres do PostgreSQL e do Prometheus, usados nas duas formas de execução e nos testes |
+| `backend/compose.yaml` | Contêineres do PostgreSQL, do Prometheus e do Grafana, usados nas duas formas de execução (e o PostgreSQL nos testes) |
+| `backend/prometheus.yml` | Configuração que define como o Prometheus coleta as métricas da aplicação |
+| `backend/grafana/` | Configuração da fonte de dados Prometheus e painel pronto do sistema no Grafana (`farmacia.json`) |
 | `backend/Dockerfile` | Imagem Docker da aplicação |
 | `backend/.env.example` | Modelo das variáveis de ambiente, sem valores reais |
 | `frontend/` | Pasta reservada, ainda sem conteúdo |
@@ -146,14 +148,14 @@ A tabela indica o que precisa estar instalado em cada forma de execução.
 | Programa | Execução com o Maven | Execução com a imagem do Docker Hub |
 |---|---|---|
 | Git, para baixar o repositório | Sim | Sim |
-| Docker com Docker Compose, para subir o PostgreSQL e o Prometheus | Sim | Sim |
+| Docker com Docker Compose, para subir o PostgreSQL, o Prometheus e o Grafana | Sim | Sim |
 | Java 25 (JDK) | Sim | Não |
 
 Na execução com o Maven, o Maven não precisa ser instalado, porque o projeto traz o Maven Wrapper.
 
 ### 7.2 OBTER O CÓDIGO
 
-Mesmo na execução pela imagem do Docker Hub, o repositório é necessário, porque ele traz o `compose.yaml`, que sobe o banco e o Prometheus, e o modelo do arquivo de configuração. Baixe o repositório e entre na pasta `backend/`, onde todos os comandos seguintes são executados.
+Mesmo na execução pela imagem do Docker Hub, o repositório é necessário, porque ele traz o `compose.yaml`, que sobe o banco, o Prometheus e o Grafana, os arquivos de configuração do monitoramento e o modelo do arquivo `.env`. Baixe o repositório e entre na pasta `backend/`, onde todos os comandos seguintes são executados.
 
 ```bash
 git clone https://github.com/Ghosta-II/farmacia-estoque.git
@@ -196,11 +198,11 @@ A tabela mostra o comando para cada terminal.
 | Linux e macOS | `./mvnw spring-boot:run` |
 | Windows (PowerShell ou Prompt de Comando) | `.\mvnw.cmd spring-boot:run` |
 
-A aplicação fica no ar enquanto o terminal estiver aberto. Para encerrar, use Ctrl+C; o Spring Boot para também os contêineres do banco e do Prometheus, sem apagar os dados.
+A aplicação fica no ar enquanto o terminal estiver aberto. Para encerrar, use Ctrl+C; o Spring Boot para também os contêineres do banco, do Prometheus e do Grafana, sem apagar os dados.
 
 ### 7.5 EXECUÇÃO COM A IMAGEM DO DOCKER HUB
 
-Nesta forma, a aplicação roda em um contêiner criado a partir da imagem `carloseduardo67/farmacia-estoque`, publicada no Docker Hub, sem compilar o código e sem instalar o Java. O banco e o Prometheus continuam vindo do `compose.yaml`, e o arquivo `.env` da seção 7.3 continua sendo usado.
+Nesta forma, a aplicação roda em um contêiner criado a partir da imagem `carloseduardo67/farmacia-estoque`, publicada no Docker Hub, sem compilar o código e sem instalar o Java. O banco, o Prometheus e o Grafana continuam vindo do `compose.yaml`, e o arquivo `.env` da seção 7.3 continua sendo usado.
 
 #### TABELA — VERSÕES DISPONÍVEIS
 
@@ -213,9 +215,9 @@ A versão da imagem é escolhida pela tag, que vem depois dos dois-pontos no nom
 
 Em computadores com processador ARM, como os Mac com chip Apple, acrescente `--platform linux/amd64` ao comando `docker run` para que o Docker execute a imagem por emulação.
 
-#### 7.5.1 SUBIR O BANCO E O PROMETHEUS
+#### 7.5.1 SUBIR O BANCO, O PROMETHEUS E O GRAFANA
 
-O primeiro passo é subir os contêineres do PostgreSQL e do Prometheus. Dentro da pasta `backend/`, use o comando abaixo.
+O primeiro passo é subir os contêineres do PostgreSQL, do Prometheus e do Grafana. Dentro da pasta `backend/`, use o comando abaixo.
 
 ```bash
 docker compose up -d
@@ -272,9 +274,9 @@ A tabela reúne os comandos mais usados no dia a dia.
 | Parar a aplicação | `docker stop farmacia-app` |
 | Iniciar de novo a aplicação parada | `docker start farmacia-app` |
 | Remover o contêiner, por exemplo para trocar de versão | `docker rm -f farmacia-app` |
-| Parar o banco e o Prometheus, mantendo os dados | `docker compose stop` |
-| Iniciar de novo o banco e o Prometheus | `docker compose start` |
-| Remover o banco e o Prometheus, apagando os dados | `docker compose down -v` |
+| Parar o banco, o Prometheus e o Grafana, mantendo os dados | `docker compose stop` |
+| Iniciar de novo o banco, o Prometheus e o Grafana | `docker compose start` |
+| Remover o banco, o Prometheus e o Grafana, apagando os dados | `docker compose down -v` |
 
 ### 7.6 ACESSO
 
@@ -294,6 +296,8 @@ Os endereços valem depois que a aplicação e os contêineres estiverem no ar.
 | Painel do Grafana | `localhost:3000` |
 
 Na documentação da API, chame `POST /api/login`, copie o token devolvido e informe-o no botão Authorize para testar as rotas protegidas.
+
+O painel do Grafana em `localhost:3000` abre direto na tela **Farmácia Hospitalar — visão geral**, sem pedir login e em modo somente leitura. Ele já vem conectado ao Prometheus, atualiza os dados a cada 5 segundos e reúne indicadores de saúde e tempo no ar da aplicação, pedidos HTTP (volume, tempo de resposta, erros e logins negados), linhas de log por nível e uso de recursos (memória da JVM, conexões com o banco e CPU). Para que os gráficos exibam dados, a aplicação precisa estar em execução na porta 8080.
 
 ### 7.7 DADOS INICIAIS
 
@@ -362,8 +366,8 @@ A tabela descreve cada documento da pasta `docs/`.
 
 | Arquivo | Conteúdo |
 |---|---|
-| `docs/brd.md` | Documento de Requisitos de Negócio (BRD), com contexto, escopo, perfis, requisitos de negócio, regras de negócio e processos |
-| `docs/srs.md` | Especificação de Requisitos de Software (SRS), com requisitos funcionais e não funcionais, telas, rotas da API e dados |
+| `docs/brd.md` | Documento de Requisitos de Negócio (BRD), com contexto, escopo, perfis, requisitos de negócio, regras de negócio, processos e critérios de sucesso |
+| `docs/srs.md` | Especificação de Requisitos de Software (SRS), com requisitos funcionais e não funcionais, telas, rotas da API, dados, rastreabilidade e critérios de aceitação |
 | `docs/diagramas.md` | Diagramas de casos de uso, de classes, de entidade-relacionamento, de sequência, de atividades, de estados, de arquitetura e de implantação |
 | `docs/mermaid/` | Código-fonte em Mermaid de cada diagrama, um arquivo por diagrama |
 | `docs/cenarios-de-teste.md` | Cenários de teste automatizados e manuais, com o resultado esperado, os testes que os executam e a cobertura de cada requisito |

@@ -4,9 +4,9 @@ Este documento descreve, em linguagem de negócio, o que a farmácia hospitalar 
 
 ## 1. OBJETIVO DO DOCUMENTO
 
-O objetivo deste documento é registrar as necessidades de negócio que o sistema de controle de estoque atende. Ele apresenta o contexto da farmácia, os objetivos, o escopo, as partes interessadas, os requisitos de negócio, as regras de negócio e os processos do dia a dia.
+O objetivo deste documento é registrar as necessidades de negócio que o sistema de controle de estoque atende. Ele apresenta o contexto da farmácia, os objetivos, o escopo, as partes interessadas, os requisitos de negócio, as regras de negócio, os processos do dia a dia e os critérios de sucesso.
 
-O texto é voltado a quem precisa entender o sistema pelo ponto de vista da farmácia, sem conhecimento técnico. O funcionamento detalhado de cada função fica na SRS, e os modelos visuais do sistema ficam no documento de diagramas. A SRS usa os mesmos códigos de requisitos de negócio (RQ) e de regras de negócio (RN) deste documento.
+O texto é voltado a quem precisa entender o sistema pelo ponto de vista da farmácia, sem conhecimento técnico. O funcionamento detalhado de cada função fica na [SRS](srs.md), e os modelos visuais do sistema ficam no [documento de diagramas](diagramas.md). A SRS usa os mesmos códigos de requisitos de negócio (RQ) e de regras de negócio (RN) deste documento.
 
 ## 2. CONTEXTO E PROBLEMA DE NEGÓCIO
 
@@ -147,7 +147,7 @@ A tabela apresenta cada requisito, a razão de ele existir e a forma como o sist
 
 ## 7. REGRAS DE NEGÓCIO
 
-As regras de negócio valem para todas as funções do sistema, qualquer que seja a tela usada. Elas estão agrupadas por tema, e cada uma mantém o seu código RN, o mesmo usado na SRS.
+As regras de negócio valem para todas as funções do sistema, qualquer que seja a tela usada. Elas estão agrupadas por tema, e cada uma mantém o seu código RN, o mesmo usado na [SRS](srs.md).
 
 ### 7.1 SAÍDA DE ESTOQUE E VALIDADE
 
@@ -226,11 +226,11 @@ A tabela reúne as regras sobre contas de usuário e permissões.
 
 ## 8. PROCESSOS DE NEGÓCIO
 
-Esta seção descreve, passo a passo, os principais processos da farmácia apoiados pelo sistema. Cada passo indica, entre parênteses, as regras de negócio aplicadas.
+Esta seção descreve, passo a passo, os principais processos da farmácia apoiados pelo sistema. Cada passo indica, entre parênteses, as regras de negócio aplicadas. As representações visuais dos fluxos e das interações desses processos, incluindo casos de uso, fluxo de decisão (diagrama de atividades) e diagramas de sequência e de estados, estão no [documento de diagramas](diagramas.md), com código-fonte em [mermaid/](mermaid/).
 
 ### 8.1 CHEGADA DE LOTE NOVO
 
-Este processo acontece quando chega à farmácia um lote que ainda não está cadastrado no sistema. Ele é feito pelo Farmacêutico ou pelo Farmacêutico RT.
+Este processo acontece quando chega à farmácia um lote que ainda não está cadastrado no sistema. Ele é feito pelo Farmacêutico ou pelo Farmacêutico RT. O diagrama correspondente está na [seção 4.2 do documento de diagramas](diagramas.md#42-registrar-chegada-de-lote-novo).
 
 1. A farmácia recebe o lote e confere o número do lote, o fabricante, a data de validade e a quantidade.
 2. Se o produto ainda não estiver cadastrado, o Farmacêutico ou o Farmacêutico RT cadastra o produto primeiro (RN11).
@@ -251,7 +251,7 @@ Este processo acontece quando chegam mais unidades de um lote que já está cada
 
 ### 8.3 SAÍDA PARA SETOR
 
-Este processo acontece quando a farmácia entrega itens a um setor do hospital. Ele pode ser feito por qualquer perfil de estoque.
+Este processo acontece quando a farmácia entrega itens a um setor do hospital. Ele pode ser feito por qualquer perfil de estoque. O fluxo de decisão e a sequência desse processo estão na [seção 5 (diagrama de atividades da saída por FEFO)](diagramas.md#5-diagrama-de-atividades) e na [seção 4.3 do documento de diagramas](diagramas.md#43-registrar-saída-por-fefo).
 
 1. A pessoa informa o produto, a quantidade e o setor de destino, sem escolher o lote (RN01).
 2. O sistema separa os lotes que podem sair, que são os lotes ativos, com quantidade e dentro da validade (RN01, RN03, RN15).
@@ -263,7 +263,7 @@ Este processo acontece quando a farmácia entrega itens a um setor do hospital. 
 
 ### 8.4 CORREÇÃO POR ESTORNO
 
-Este processo corrige uma entrada ou uma saída registrada por engano. Só o Farmacêutico RT faz estornos.
+Este processo corrige uma entrada ou uma saída registrada por engano. Só o Farmacêutico RT faz estornos. A sequência e as mudanças de situação da movimentação estão na [seção 4.4](diagramas.md#44-estornar-movimentação) e na [seção 6.2 do documento de diagramas](diagramas.md#62-movimentação).
 
 1. A equipe percebe uma movimentação registrada com erro, por exemplo com a quantidade errada, no lote errado ou para o setor errado, e avisa o Farmacêutico RT.
 2. O Farmacêutico RT escolhe a movimentação a ser corrigida e informa o motivo do estorno, que é obrigatório (RN10).
@@ -277,7 +277,7 @@ Erros nos dados do próprio lote, como o número, o fabricante ou a data de vali
 
 ### 8.5 ACOMPANHAMENTO DE ALERTAS
 
-Este processo ajuda a equipe a agir antes que um item falte ou vença. O painel de alertas pode ser consultado por qualquer perfil de estoque.
+Este processo ajuda a equipe a agir antes que um item falte ou vença. O painel de alertas pode ser consultado por qualquer perfil de estoque. A consulta ao painel e as situações de validade do lote estão representadas na [seção 4.5](diagramas.md#45-consultar-painel-de-alertas) e na [seção 6.1 do documento de diagramas](diagramas.md#61-lote).
 
 1. A pessoa abre o painel de alertas.
 2. O sistema calcula, naquele momento, o saldo de cada produto ativo e confere a validade de cada lote ativo com quantidade (RN04, RN05, RN06).
@@ -288,7 +288,7 @@ Este processo ajuda a equipe a agir antes que um item falte ou vença. O painel 
 
 ### 8.6 GESTÃO DE ACESSOS
 
-Este processo controla quem pode usar o sistema e com qual perfil. Ele é feito pelo Farmacêutico RT ou pelo Administrador (TI).
+Este processo controla quem pode usar o sistema e com qual perfil. Ele é feito pelo Farmacêutico RT ou pelo Administrador (TI). As ações permitidas por perfil e o fluxo de entrada no sistema estão representados na [seção 1](diagramas.md#1-diagrama-de-casos-de-uso) e na [seção 4.1 do documento de diagramas](diagramas.md#41-entrar-no-sistema).
 
 1. Quando um profissional precisa de acesso, o Farmacêutico RT ou o Administrador (TI) cria a conta com nome completo, login, senha inicial e perfil. A conta já nasce ativa (RN18).
 2. O sistema recusa um login que já exista em outra conta (RN18).
@@ -317,7 +317,24 @@ A tabela indica o tipo de cada item e o que ele significa para a farmácia.
 | Restrição | O prazo de aviso de vencimento é de 30 dias por padrão e é ajustado na configuração do sistema, não pelas telas. |
 | Restrição | Os quatro perfis e as suas permissões são fixos. Não é possível criar novos perfis nem mudar as permissões de um perfil pelo sistema. |
 
-## 10. GLOSSÁRIO
+## 10. CRITÉRIOS DE SUCESSO
+
+Os critérios de sucesso indicam como a farmácia confirma que o sistema atende às necessidades de negócio descritas neste documento. Todos os critérios abaixo são verificáveis na operação da farmácia e são comprovados na prática pelos testes descritos no documento de [cenários de teste](cenarios-de-teste.md).
+
+### TABELA — CRITÉRIOS DE SUCESSO
+
+A tabela apresenta cada critério de sucesso, a forma como ele é verificado no sistema e os objetivos, requisitos e regras de negócio relacionados.
+
+| Critério de sucesso | Como se verifica | Objetivos e requisitos relacionados |
+|---|---|---|
+| Controle integral do estoque por lote | Todo produto é cadastrado com código interno único antes de receber estoque. Nenhuma unidade existe fora de um lote com número único no produto, fabricante e data de validade. Lote novo só entra para produto ativo e já registra sozinho a entrada da quantidade inicial. | Padronizar o cadastro de medicamentos e insumos e reduzir a perda de produtos por vencimento (RQ01, RQ08, RN11, RN12, RN13) |
+| Bloqueio de saída de itens vencidos e prioridade pelo vencimento mais próximo | Na saída para um setor, a pessoa não escolhe o lote, e o sistema retira automaticamente dos lotes ativos e dentro da validade pela regra FEFO, do vencimento mais próximo para o mais distante. Lotes vencidos nunca entram na saída e, quando só restam lotes vencidos com quantidade, a saída é recusada. | Reduzir a perda de produtos por vencimento (RQ04, RN01, RN03) |
+| Integridade do saldo e das quantidades | Toda movimentação exige quantidade inteira maior que zero, e a quantidade de um lote só muda por entrada, saída ou estorno registrado. Lotes inativos não aceitam movimentação. Se a quantidade pedida na saída supera o total disponível nos lotes válidos, a saída é recusada por inteiro e nenhum lote fica com quantidade negativa. | Manter o saldo registrado igual ao que existe de fato na farmácia (RQ02, RN02, RN14, RN15, RN16) |
+| Rastreabilidade completa e histórico inalterável | Toda movimentação registra o lote, o tipo, a quantidade, quem registrou e a data e a hora, além do setor de destino nas saídas. Produtos, lotes e contas são apenas desativados, nunca apagados. Nenhuma movimentação é alterada ou excluída, e qualquer correção é feita somente por estorno pelo Farmacêutico RT, com motivo obrigatório e mantendo o registro original. | Saber, para cada item movimentado, de que lote veio, quem o movimentou, quando e para qual setor foi, além de manter o saldo registrado igual ao que existe de fato na farmácia (RQ03, RQ07, RN07, RN08, RN09, RN10) |
+| Sinalização imediata de risco de falta e de vencimento | Ao consultar o painel de alertas, o sistema calcula na hora o saldo dos produtos ativos pelos seus lotes ativos. O painel exibe os produtos esgotados, os produtos perto de esgotar (saldo maior que zero e igual ou abaixo do estoque mínimo), os lotes ativos vencidos com quantidade e os lotes ativos a vencer dentro do prazo de aviso. | Manter medicamentos e insumos disponíveis para os setores e reduzir a perda de produtos por vencimento (RQ04, RQ05, RN04, RN05, RN06) |
+| Segregação de funções e controle de acesso | Só entram no sistema contas ativas criadas pelo Farmacêutico RT ou pelo Administrador (TI), com acesso válido por 8 horas. Cada um dos quatro perfis executa apenas as ações permitidas na matriz da seção 5. O Administrador (TI) não consulta nem movimenta o estoque, e contas desativadas não entram no sistema nem registram movimentações. | Garantir que cada profissional faça apenas o que a sua função permite (RQ06, RN17, RN18, RN19, RN20) |
+
+## 11. GLOSSÁRIO
 
 O glossário explica, em ordem alfabética, os termos de negócio usados neste documento.
 
