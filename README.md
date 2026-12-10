@@ -366,8 +366,8 @@ A tabela descreve cada documento da pasta `docs/`.
 
 | Arquivo | Conteúdo |
 |---|---|
-| `docs/brd.md` | Documento de Requisitos de Negócio (BRD), com contexto, escopo, perfis, requisitos de negócio, regras de negócio e processos |
-| `docs/srs.md` | Especificação de Requisitos de Software (SRS), com requisitos funcionais e não funcionais, telas, rotas da API e dados |
+| `docs/brd.md` | Documento de Requisitos de Negócio (BRD), com contexto, escopo, perfis, requisitos de negócio, regras de negócio, processos e critérios de sucesso |
+| `docs/srs.md` | Especificação de Requisitos de Software (SRS), com requisitos funcionais e não funcionais, telas, rotas da API, dados, rastreabilidade e critérios de aceitação |
 | `docs/diagramas.md` | Diagramas de casos de uso, de classes, de entidade-relacionamento, de sequência, de atividades, de estados, de arquitetura e de implantação |
 | `docs/mermaid/` | Código-fonte em Mermaid de cada diagrama, um arquivo por diagrama |
 | `docs/cenarios-de-teste.md` | Cenários de teste automatizados e manuais, com o resultado esperado, os testes que os executam e a cobertura de cada requisito |
