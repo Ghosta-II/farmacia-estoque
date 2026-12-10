@@ -10,17 +10,17 @@ Esta seção apresenta o propósito do documento, o escopo do software e os term
 
 Este documento especifica o que o software faz (requisitos funcionais), como ele se comunica com o usuário e com outros programas (telas e API REST), quais restrições valem para os dados, quais qualidades ele deve ter (requisitos não funcionais), quais restrições técnicas foram adotadas e como cada requisito se liga aos objetivos de negócio.
 
-Os requisitos de negócio (RQ) e as regras de negócio (RN) estão descritos no BRD e aqui são citados apenas pelos IDs. Os casos de uso (UC) e os diagramas UML e ER estão no documento de diagramas.
+Os requisitos de negócio (RQ) e as regras de negócio (RN) estão descritos no [BRD](brd.md) ([seção 6](brd.md#6-requisitos-de-negócio) e [seção 7](brd.md#7-regras-de-negócio)) e aqui são citados apenas pelos IDs. Os casos de uso (UC) e os diagramas UML e ER estão no [documento de diagramas](diagramas.md). A verificação dos requisitos está nos [cenários de teste](cenarios-de-teste.md).
 
 ### 1.2 ESCOPO DO SOFTWARE
 
-O software controla, sempre por lote, a entrada e a saída de medicamentos e insumos da farmácia hospitalar, com rastreabilidade de cada movimentação e acesso controlado por perfil. As funções oferecidas estão resumidas na seção 2.2 e detalhadas na seção 3.
+O software controla, sempre por lote, a entrada e a saída de medicamentos e insumos da farmácia hospitalar, com rastreabilidade de cada movimentação e acesso controlado por perfil. O problema e os objetivos de negócio atendidos estão nas [seções 2 e 3 do BRD](brd.md#2-contexto-e-problema-de-negócio), e as funções oferecidas estão resumidas na seção 2.2 e detalhadas na seção 3.
 
-Ficam fora do software, entre outros itens descritos no BRD, compras e fornecedores, dispensação por paciente ou prescrição, inventário e ajuste de estoque, registro de descarte, relatórios exportáveis, notificações por e-mail e recuperação de senha pelo próprio usuário.
+Ficam fora do software, entre outros itens descritos na [seção 4.2 do BRD](brd.md#42-fora-do-escopo), compras e fornecedores, dispensação por paciente ou prescrição, inventário e ajuste de estoque, registro de descarte, relatórios exportáveis, notificações por e-mail e recuperação de senha pelo próprio usuário.
 
 ### 1.3 DEFINIÇÕES E SIGLAS
 
-Os termos abaixo aparecem ao longo deste documento. Os termos de negócio, como lote, estorno e exclusão lógica, estão no glossário do BRD.
+Os termos abaixo aparecem ao longo deste documento. Os termos de negócio, como lote, estorno e exclusão lógica, estão no [glossário do BRD](brd.md#11-glossário).
 
 #### TABELA — DEFINIÇÕES E SIGLAS
 
@@ -31,7 +31,7 @@ A tabela lista cada termo técnico ou sigla e o seu significado neste documento.
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | API             | Interface de Programação de Aplicações. É o conjunto de rotas que as telas chamam para ler e gravar dados no sistema.                                                                     |
 | BCrypt          | Algoritmo que transforma a senha em um código (hash) que não pode ser revertido. O banco guarda só esse código.                                                                            |
-| BRD             | Documento de Requisitos de Negócio (Business Requirements Document). Descreve os objetivos, os requisitos e as regras de negócio.                                                            |
+| BRD             | Documento de Requisitos de Negócio (Business Requirements Document), em [brd.md](brd.md). Descreve os objetivos, os requisitos e as regras de negócio.                                       |
 | camelCase       | Forma de escrever nomes compostos sem espaço, com cada palavra seguinte começando em maiúscula, como `codigoInterno`.                                                                       |
 | CI              | Integração Contínua (Continuous Integration). Compilação, verificação e testes automáticos a cada mudança enviada ao repositório.                                                    |
 | CSRF            | Ataque que aproveita a sessão ou o cookie de quem está logado para enviar pedidos falsos. A proteção contra ele fica desativada porque o sistema não usa sessão nem cookie.              |
@@ -48,14 +48,14 @@ A tabela lista cada termo técnico ou sigla e o seu significado neste documento.
 | Perfil          | Função do usuário no sistema, que define o que ele pode fazer. Os perfis são AUXILIAR, FARMACEUTICO, FARMACEUTICO_RT e ADMINISTRADOR.                                                      |
 | REST            | Estilo de API em que cada recurso tem uma rota e as operações usam os métodos do HTTP.                                                                                                      |
 | RF              | Requisito funcional. Descreve uma função que o sistema oferece.                                                                                                                              |
-| RN              | Regra de negócio. As regras estão definidas no BRD.                                                                                                                                          |
+| RN              | Regra de negócio. As regras estão definidas na [seção 7 do BRD](brd.md#7-regras-de-negócio).                                                                                              |
 | RNF             | Requisito não funcional. Descreve uma qualidade ou restrição do sistema, como segurança ou desempenho.                                                                                     |
-| RQ              | Requisito de negócio. Os requisitos de negócio estão definidos no BRD.                                                                                                                      |
+| RQ              | Requisito de negócio. Os requisitos de negócio estão definidos na [seção 6 do BRD](brd.md#6-requisitos-de-negócio).                                                                      |
 | sessionStorage  | Área de armazenamento do navegador ligada à aba aberta, apagada quando a aba é fechada.                                                                                                     |
 | SRS             | Software Requirements Specification, ou Especificação de Requisitos de Software. É este documento.                                                                                          |
 | Swagger/OpenAPI | OpenAPI é o padrão de descrição de APIs REST. Swagger UI é a página interativa que mostra essa descrição e permite testar as rotas.                                                    |
 | Token           | Credencial temporária entregue no login. As telas a enviam em cada pedido à API para provar quem está logado.                                                                               |
-| UC              | Caso de uso. Os casos de uso estão no documento de diagramas.                                                                                                                                 |
+| UC              | Caso de uso. Os casos de uso estão na [seção 1 do documento de diagramas](diagramas.md#1-diagrama-de-casos-de-uso).                                                                         |
 
 ## 2. DESCRIÇÃO GERAL
 
@@ -63,7 +63,7 @@ Esta seção descreve o sistema como um todo, antes do detalhamento dos requisit
 
 ### 2.1 PERSPECTIVA DO PRODUTO
 
-O sistema é uma aplicação web independente, formada por três partes que trabalham juntas. As telas e a API ficam na mesma aplicação Spring Boot, e o banco de dados roda separado.
+O sistema é uma aplicação web independente, formada por três partes que trabalham juntas. As telas e a API ficam na mesma aplicação Spring Boot, e o banco de dados roda separado. A representação visual das camadas e do ambiente de implantação está nas [seções 7 e 8 do documento de diagramas](diagramas.md#7-diagrama-de-arquitetura-em-camadas).
 
 #### TABELA — PARTES DO SISTEMA
 
@@ -92,7 +92,7 @@ O software oferece as funções abaixo, detalhadas na seção 3.
 
 ### 2.3 CLASSES DE USUÁRIOS
 
-O sistema tem quatro perfis fixos, definidos no código e não cadastrados no banco. A matriz completa de permissões está no BRD.
+O sistema tem quatro perfis fixos, definidos no código e não cadastrados no banco. A identificação das partes interessadas (stakeholders) e seus interesses, as responsabilidades detalhadas de cada perfil e a matriz completa de permissões estão na [seção 5 do BRD](brd.md#5-partes-interessadas-e-perfis).
 
 #### TABELA — PERFIS DE USUÁRIO
 
@@ -175,7 +175,7 @@ A tabela lista as tecnologias adotadas e as versões usadas no projeto. Onde apa
 
 ### 2.6 PREMISSAS E DEPENDÊNCIAS
 
-Valem as premissas e restrições de negócio da seção 9 do BRD. Do ponto de vista técnico, o funcionamento correto do sistema depende também das condições abaixo.
+Valem as premissas e restrições de negócio da [seção 9 do BRD](brd.md#9-premissas-e-restrições-de-negócio). Do ponto de vista técnico, o funcionamento correto do sistema depende também das condições abaixo.
 
 - O dia de hoje, usado para validade e alertas, é a data do servidor. Na imagem Docker, o servidor usa o fuso horário de São Paulo, e as datas de vencimento e de registro seguem esse relógio.
 - A aplicação precisa de um banco PostgreSQL acessível. O endereço, o usuário e a senha do banco e a chave de assinatura do token vêm de variáveis de ambiente; a senha do banco e a chave não têm valor padrão.
@@ -183,7 +183,7 @@ Valem as premissas e restrições de negócio da seção 9 do BRD. Do ponto de v
 
 ## 3. REQUISITOS FUNCIONAIS
 
-Os requisitos funcionais estão agrupados por módulo. Em cada tabela, a coluna Perfis usa os códigos do sistema e indica quem pode usar a função, e a coluna Regras relacionadas indica as regras de negócio do BRD. Em qualquer função protegida, a falta de token válido gera 401 e o perfil sem permissão gera 403, conforme a seção 4.3.
+Os requisitos funcionais estão agrupados por módulo. Em cada tabela, a coluna Perfis usa os códigos do sistema e indica quem pode usar a função, e a coluna Regras relacionadas indica as [regras de negócio do BRD](brd.md#7-regras-de-negócio). A relação entre os casos de uso (UC01 a UC12) e os requisitos funcionais está na [seção 1 do documento de diagramas](diagramas.md#1-diagrama-de-casos-de-uso). Em qualquer função protegida, a falta de token válido gera 401 e o perfil sem permissão gera 403, conforme a seção 4.3.
 
 ### 3.1 AUTENTICAÇÃO
 
@@ -546,7 +546,7 @@ A tabela lista cada requisito não funcional com a sua categoria.
 
 ## 7. MATRIZ DE RASTREABILIDADE
 
-A matriz liga cada requisito de negócio do BRD às regras de negócio que o detalham e aos requisitos funcionais que o atendem.
+A matriz liga os [requisitos de negócio](brd.md#6-requisitos-de-negócio) do BRD às [regras de negócio](brd.md#7-regras-de-negócio) que os detalham e aos requisitos funcionais que os atendem.
 
 ### TABELA — MATRIZ DE RASTREABILIDADE
 
@@ -563,3 +563,47 @@ A tabela mostra, para cada RQ, as RN e os RF relacionados.
 | RQ06 | RN17, RN18, RN19, RN20       | RF01, RF02, RF03, RF04, RF05, RF06, RF07, RF08, RF09, RF10, RF26, RF27 |
 | RQ07 | RN07, RN08, RN09, RN10       | RF23, RF24                                                             |
 | RQ08 | RN08, RN11, RN13, RN16       | RF11, RF12, RF13, RF14, RF15                                           |
+
+## 8. REQUISITOS E REGRAS DE NEGÓCIO
+
+Para evitar duplicação entre documentos, os requisitos de negócio (RQ01 a RQ08) e as regras operacionais de negócio (RN01 a RN20) são mantidos no [BRD](brd.md) e rastreados nesta SRS nas seções [3](#3-requisitos-funcionais), [5.5](#55-regras-garantidas-pelo-banco-de-dados) e [7](#7-matriz-de-rastreabilidade). Eles estão organizados nas seções abaixo do BRD.
+
+- [Seção 6 — Requisitos de Negócio](brd.md#6-requisitos-de-negócio): necessidades de negócio atendidas pelo sistema (RQ01 a RQ08).
+- [Seção 7 — Regras de Negócio](brd.md#7-regras-de-negócio): regras operacionais válidas em todas as funções (RN01 a RN20), divididas em cinco grupos:
+  - [7.1 Saída de estoque e validade](brd.md#71-saída-de-estoque-e-validade) (RN01 a RN03).
+  - [7.2 Saldo e alertas](brd.md#72-saldo-e-alertas) (RN04 a RN06).
+  - [7.3 Produtos, lotes e exclusão lógica](brd.md#73-produtos-lotes-e-exclusão-lógica) (RN08 e RN11 a RN15).
+  - [7.4 Movimentações e histórico](brd.md#74-movimentações-e-histórico) (RN07, RN09, RN10 e RN16).
+  - [7.5 Contas e acesso](brd.md#75-contas-e-acesso) (RN17 a RN20).
+
+## 9. MODELOS E DIAGRAMAS
+
+Os modelos visuais do sistema, em notação UML e entidade-relacionamento, estão reunidos em [docs/diagramas.md](diagramas.md), e os respectivos códigos-fonte em Mermaid ficam em [docs/mermaid/](mermaid/).
+
+### TABELA — MODELOS E DIAGRAMAS
+
+A tabela relaciona cada seção do documento de diagramas ao conteúdo modelado.
+
+
+| Modelo ou diagrama                                                                            | Conteúdo                                                                                                                                 |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [1. Diagrama de casos de uso](diagramas.md#1-diagrama-de-casos-de-uso)                        | Atores por perfil, casos de uso UC01 a UC12 (com UC06A e UC09A) e relação de cada caso de uso com os requisitos funcionais.              |
+| [2. Diagramas de classes](diagramas.md#2-diagramas-de-classes)                                | Classes de domínio, classes das camadas da aplicação (estoque e acesso/contas) e hierarquia de exceções com códigos HTTP.                |
+| [3. Diagrama de entidade-relacionamento](diagramas.md#3-diagrama-de-entidade-relacionamento)  | Tabelas `usuario`, `produto`, `lote` e `movimentacao`, colunas, chaves, restrições e cardinalidades.                                     |
+| [4. Diagramas de sequência](diagramas.md#4-diagramas-de-sequência)                            | Troca de mensagens na entrada no sistema, chegada de lote novo, saída por FEFO, estorno de movimentação e consulta ao painel de alertas. |
+| [5. Diagrama de atividades](diagramas.md#5-diagrama-de-atividades)                            | Fluxo de decisões e validações na saída de estoque pela regra FEFO.                                                                      |
+| [6. Diagramas de estados](diagramas.md#6-diagramas-de-estados)                                | Estados e transições do lote (situação cadastral e validade) e da movimentação (registrada, estornada e estorno registrado).             |
+| [7. Diagrama de arquitetura em camadas](diagramas.md#7-diagrama-de-arquitetura-em-camadas)    | Organização MVC adaptada para API REST, pacotes da aplicação e caminho do pedido da tela ao PostgreSQL.                                  |
+| [8. Diagrama de implantação](diagramas.md#8-diagrama-de-implantação)                          | Ambiente de execução com navegador, aplicação Spring Boot, PostgreSQL 18 e Prometheus via Docker Compose, além da integração contínua.   |
+
+## 10. CRITÉRIOS DE ACEITAÇÃO
+
+A comprovação de que os requisitos desta SRS foram implementados corretamente depende do cumprimento conjunto das três condições abaixo.
+
+- Atendimento aos resultados esperados, às regras de validação, às permissões por perfil e aos códigos HTTP especificados em cada requisito funcional da [seção 3](#3-requisitos-funcionais) e nos contratos de telas, rotas e respostas de erro da [seção 4](#4-requisitos-de-interface).
+- Aprovação integral da compilação, das verificações estáticas de formatação e padrões de código (Spotless e Checkstyle) e da suíte de testes automatizados com PostgreSQL real na execução de `./mvnw verify`, tanto localmente quanto na integração contínua, conforme os requisitos RNF15, RNF16 e RNF17 da [seção 6](#6-requisitos-não-funcionais).
+- Aprovação dos cenários automatizados (CT01 a CT88) e dos cenários manuais das telas (CM01 a CM18) descritos em [cenarios-de-teste.md](cenarios-de-teste.md), organizados em:
+  - [Estratégia de testes](cenarios-de-teste.md#2-estratégia-de-testes): tipos de teste (unitários, integração com banco, controlador isolado, ponta a ponta da API e manual pelas telas) e ambiente necessário.
+  - [Cenários automatizados](cenarios-de-teste.md#3-cenários-automatizados): 88 cenários (CT01 a CT88) ligados aos métodos JUnit que os executam.
+  - [Cenários manuais das telas](cenarios-de-teste.md#4-cenários-manuais-das-telas): 18 roteiros passo a passo no navegador (CM01 a CM18).
+  - [Cobertura dos requisitos](cenarios-de-teste.md#5-cobertura-dos-requisitos): mapeamento de cada RF (RF01 a RF27) e dos RNF verificáveis por teste para os cenários correspondentes.
